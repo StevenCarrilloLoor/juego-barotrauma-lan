@@ -18,4 +18,7 @@ internal static class T
         TipoDeRed.Radmin => "Radmin VPN",
         _ => tipo.ToString()!
     };
+
+    /// <summary>A quien le sirve esa red: a los de casa o a los que esten en la misma red de la VPN.</summary>
+    public static LocalizedString Quien(TipoDeRed tipo) => De(tipo == TipoDeRed.RedLocal ? "red.casa" : "red.tured");
 }

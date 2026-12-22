@@ -13,29 +13,6 @@ Con una VPN no basta con tener el mismo programa: uno crea una red en ella y los
 entran en ESA MISMA red antes de abrir el juego.
 
 
-INSTALAR
---------
-1. Cierra Barotrauma y descomprime el zip (clic derecho > Extraer todo).
-2. En Steam: clic derecho en Barotrauma > Administrar > Ver archivos locales.
-3. Copia la carpeta "Barotrauma LAN" entera dentro de "LocalMods". Debe quedar así:
-
-     Barotrauma\
-       Barotrauma.exe
-       LocalMods\
-         Barotrauma LAN\
-           filelist.xml
-           PluginInfo.xml
-           Textos\
-           Windows\
-
-4. Abre el juego > Modificaciones. En la lista de la derecha, doble clic en "Barotrauma LAN"
-   para pasarlo a la izquierda. Pulsa Aplicar.
-5. El juego avisa de que el mod lleva código (lo hace con todos los de este tipo).
-   Si te fías, pulsa "Entiendo los riesgos y quiero activar las modificaciones".
-
-FUNCIONA SI: en el menú principal, debajo de "Hospedar servidor", sale "Partida LAN / VPN".
-
-
 JUGAR
 -----
 Quien crea la partida:
@@ -54,26 +31,55 @@ Steam abierto o no.
 La partida se cierra cuando sale quien la creó. Las campañas se guardan en su equipo.
 
 
+INSTALAR
+--------
+Lo más fácil: cierra Barotrauma, abre "Barotrauma LAN - Instalar.exe" y pulsa Instalar.
+
+A mano, si tienes la carpeta suelta:
+1. Cierra Barotrauma.
+2. En Steam: clic derecho en Barotrauma > Administrar > Ver archivos locales.
+3. Copia la carpeta "Barotrauma LAN" entera dentro de "LocalMods". Debe quedar así:
+
+     Barotrauma\
+       Barotrauma.exe
+       LocalMods\
+         Barotrauma LAN\
+           filelist.xml
+           PluginInfo.xml
+           Textos\
+           Windows\
+
+4. Abre el juego > Modificaciones. En la lista de la derecha, doble clic en "Barotrauma LAN"
+   para pasarlo a la izquierda. Pulsa Aplicar.
+5. El juego avisa de que el mod lleva código (lo hace con todos los de este tipo).
+   Si te fías, pulsa "Entiendo los riesgos y quiero activar las modificaciones".
+
+FUNCIONA SI: en el menú principal, debajo de "Explorador de servidores", sale "Partida LAN / VPN".
+
+
 SI ALGO FALLA
 -------------
 - No sale la opción en el menú: mira en Modificaciones que esté a la izquierda, pulsa Aplicar
-  y acepta el aviso. Si no está en ninguna de las dos listas, la carpeta no quedó como en el
-  paso 3.
+  y acepta el aviso. Si no está en ninguna de las dos listas, abre el instalador: dirá qué
+  falta.
 - La partida no aparece: pega la dirección en la casilla de abajo. En Tailscale y algunas VPN
   es lo normal.
 - "No contesta nadie": la dirección está incompleta o es de otro día, la partida está cerrada,
   no están en la misma red o VPN, o Windows la bloquea en el PC de quien la creó. Para
   permitirla, en ese PC: menú Inicio, escribe "Permitir una aplicación", ábrelo, pulsa
   "Cambiar la configuración", busca DedicatedServer y marca Privada y Pública.
-- "El nombre ya está en uso": cambia tu Nombre de jugador.
+- "El nombre ya está en uso": cambia "Tu nombre", arriba en el panel.
 - La partida sale en rojo: tiene otra versión del juego.
 
 
 QUITAR O ACTUALIZAR
 -------------------
-Quitar:      Modificaciones, doble clic para pasarlo a la derecha, Aplicar. Cierra el juego y
-             borra la carpeta LocalMods\Barotrauma LAN. Tus campañas no se tocan.
-Actualizar:  cierra el juego, borra esa carpeta y copia la nueva. Volverá a pedir permiso.
+Cierra el juego y abre "Barotrauma LAN - Instalar.exe".
+Quitar:      Desinstalar. Tus campañas y tus otros mods no se tocan.
+Actualizar:  con el instalador de la versión nueva, Actualizar. El juego volverá a pedir
+             permiso una vez.
+Sin el instalador: en Modificaciones, doble clic para pasarlo a la derecha y Aplicar; cierra
+el juego y borra la carpeta LocalMods\Barotrauma LAN.
 
 
 Versiones nuevas: https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases

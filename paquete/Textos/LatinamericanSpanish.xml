@@ -3,14 +3,19 @@
   <barolan.menu>Partida LAN / VPN</barolan.menu>
   <barolan.menu.ayuda>Juega con tus amigos por la red de casa o por una VPN, con Steam o sin él. No hace falta internet.</barolan.menu.ayuda>
   <barolan.titulo>Partida LAN / VPN</barolan.titulo>
-  <barolan.nombre.nota>Usa siempre el mismo: así la campaña te reconoce.</barolan.nombre.nota>
+  <barolan.nombre>Tu nombre</barolan.nombre>
+  <barolan.nombre.nota>No lo cambies a mitad de una campaña.</barolan.nombre.nota>
+  <barolan.nombre.nota.corta>No lo cambies en la campaña.</barolan.nombre.nota.corta>
   <barolan.nombre.ayuda>En las partidas LAN se te reconoce por el nombre. Si lo cambias, en una campaña ya empezada contarás como otra persona.</barolan.nombre.ayuda>
 
   <barolan.crear.titulo>Crear una partida</barolan.crear.titulo>
+  <barolan.crear.frase>Tus amigos entran en la tuya</barolan.crear.frase>
   <barolan.crear.nombre>Nombre de la partida</barolan.crear.nombre>
   <barolan.crear.contrasena>Contraseña (opcional)</barolan.crear.contrasena>
-  <barolan.crear.redes>Podrán entrar por: [redes].
-Al crearla te damos la dirección para mandársela.</barolan.crear.redes>
+  <barolan.crear.quien>Podrán entrar</barolan.crear.quien>
+  <barolan.crear.sinvpn>¿Tu amigo juega desde otra casa? Instalen los dos la misma VPN: ZeroTier, Radmin VPN o Tailscale.</barolan.crear.sinvpn>
+  <barolan.crear.nota>Al crearla te damos la dirección para tus amigos.</barolan.crear.nota>
+  <barolan.crear.nota.corta>Te daremos la dirección.</barolan.crear.nota.corta>
   <barolan.crear.boton>Crear partida</barolan.crear.boton>
   <barolan.crear.pordefecto>Partida de [jugador]</barolan.crear.pordefecto>
 
@@ -19,26 +24,41 @@ Al crearla te damos la dirección para mandársela.</barolan.crear.redes>
   <barolan.unirse.ninguna>Todavía no aparece ninguna. Se sigue buscando.</barolan.unirse.ninguna>
   <barolan.unirse.revisa>Comprueba que tu amigo ya creó la partida y que los dos están en la misma red, o dentro de la misma red de la VPN.</barolan.unirse.revisa>
   <barolan.unirse.cuantas>Partidas encontradas: [n]</barolan.unirse.cuantas>
-  <barolan.unirse.direccion>¿No aparece? Pega aquí la dirección que te mandaron:</barolan.unirse.direccion>
+  <barolan.unirse.actualizar>Buscar otra vez</barolan.unirse.actualizar>
+  <barolan.unirse.direccion>¿No sale? Pega aquí su dirección:</barolan.unirse.direccion>
   <barolan.unirse.boton>Unirse</barolan.unirse.boton>
-  <barolan.unirse.otraversion>Usa otra versión: [suya]</barolan.unirse.otraversion>
-  <barolan.unirse.llena>llena</barolan.unirse.llena>
-  <barolan.unirse.jugando>jugando una ronda</barolan.unirse.jugando>
+  <barolan.unirse.sala>En la sala</barolan.unirse.sala>
+  <barolan.unirse.llena>Llena</barolan.unirse.llena>
+  <barolan.unirse.jugando>Jugando</barolan.unirse.jugando>
+  <barolan.unirse.otra>Otra versión</barolan.unirse.otra>
+  <barolan.unirse.versiones>Usa la [suya] y tú la [mia]</barolan.unirse.versiones>
+  <barolan.unirse.otraversion>Otra versión: [suya]</barolan.unirse.otraversion>
   <barolan.unirse.version>Esa partida usa Barotrauma [suya] y tú tienes la [mia]. Los dos deben tener la misma versión.</barolan.unirse.version>
   <barolan.unirse.enronda>Están jugando una ronda. Puedes entrar y esperar en la sala.</barolan.unirse.enronda>
+
+  <barolan.destino.va>Vas a entrar en</barolan.destino.va>
+  <barolan.destino.clave>(pide contraseña)</barolan.destino.clave>
+  <barolan.destino.cola>(harás cola)</barolan.destino.cola>
+  <barolan.destino.ninguno>Elige una partida o pega una dirección.</barolan.destino.ninguno>
+  <barolan.destino.version>No puedes entrar: los dos deben tener la misma versión.</barolan.destino.version>
 
   <barolan.red.estepc>Este equipo</barolan.red.estepc>
   <barolan.red.local>Red local</barolan.red.local>
   <barolan.red.vpn>Otra VPN</barolan.red.vpn>
+  <barolan.red.casa>quien esté en tu casa</barolan.red.casa>
+  <barolan.red.tured>quien esté en tu red</barolan.red.tured>
 
   <barolan.creando.titulo>Creando la partida</barolan.creando.titulo>
-  <barolan.creando.texto>Abriendo el servidor. Suele tardar unos segundos; con muchos mods, un poco más.</barolan.creando.texto>
-  <barolan.creando.permiso>Si Windows pregunta por «DedicatedServer», marca las dos casillas y acepta: sin eso tus amigos no podrán entrar. Si no ves la ventana, puede estar detrás del juego (Alt+Tab).</barolan.creando.permiso>
+  <barolan.creando.texto>Suele tardar unos segundos; con muchos mods, un poco más.</barolan.creando.texto>
+  <barolan.creando.permiso>Si Windows pregunta por «DedicatedServer», marca las dos casillas y acepta.</barolan.creando.permiso>
+  <barolan.creando.permiso.nota>Sin eso tus amigos no podrán entrar. Si no ves la ventana, puede estar detrás del juego (Alt+Tab).</barolan.creando.permiso.nota>
   <barolan.buscando.titulo>Buscando la partida</barolan.buscando.titulo>
 
   <barolan.invitar.titulo>Tu partida está abierta</barolan.invitar.titulo>
-  <barolan.invitar.texto>A tus amigos les aparecerá en «Partida LAN / VPN». Si no la ven, mándales estas direcciones: el juego prueba todas y entra por la que funcione. Puedes volver a verlas con Esc, en «Invitar amigos».</barolan.invitar.texto>
-  <barolan.invitar.nolista>Mándales estas direcciones a tus amigos: esta vez la partida no les aparecerá sola en la lista. Que las peguen en «Partida LAN / VPN»; si tampoco entran así, busca una versión más nueva de este mod. Puedes volver a ver las direcciones con Esc, en «Invitar amigos».</barolan.invitar.nolista>
+  <barolan.invitar.frase>Mándales esto a tus amigos, por el chat que usen:</barolan.invitar.frase>
+  <barolan.invitar.nota>Puede que ya les salga sola en «Partida LAN / VPN». Para volver a ver esto, pulsa Esc y luego «Invitar amigos».</barolan.invitar.nota>
+  <barolan.invitar.nolista>Esta vez no les saldrá sola en la lista: que peguen la dirección en «Partida LAN / VPN». Si tampoco entran así, busca una versión más nueva de este mod.</barolan.invitar.nolista>
+  <barolan.invitar.otravez>Para volver a ver esto, pulsa Esc y luego «Invitar amigos».</barolan.invitar.otravez>
   <barolan.invitar.sinred>Este equipo no está en ninguna red. Conéctate al Wi-Fi, al cable o a tu VPN.</barolan.invitar.sinred>
   <barolan.invitar.copiar>Copiar direcciones</barolan.invitar.copiar>
   <barolan.invitar.copiado>Copiado</barolan.invitar.copiado>
@@ -49,10 +69,10 @@ Al crearla te damos la dirección para mandársela.</barolan.crear.redes>
   <barolan.invitar.nosesabe>No se pudo comprobar si Windows deja entrar a los demás. Si alguien no puede, en «Permitir una aplicación a través del Firewall de Windows» busca «DedicatedServer» y marca Privada y Pública.</barolan.invitar.nosesabe>
 
   <barolan.error.crear>No se pudo crear la partida</barolan.error.crear>
-  <barolan.error.tarda>El servidor no contestó en dos minutos. Vuelve a intentarlo; si se repite, prueba con menos mods.</barolan.error.tarda>
+  <barolan.error.tarda>La partida no arrancó en dos minutos. Vuelve a intentarlo; si se repite, prueba con menos mods.</barolan.error.tarda>
   <barolan.error.sinmod>Este mod no funciona con tu versión de Barotrauma. Busca una versión más nueva del mod. Tus ajustes y campañas no se han tocado.</barolan.error.sinmod>
   <barolan.error.incompleto>Al mod le falta una pieza o está dañada (a veces la borra un antivirus). Cierra el juego y vuelve a copiar la carpeta «Barotrauma LAN» completa. Tus ajustes y campañas no se han tocado.</barolan.error.incompleto>
-  <barolan.error.puertos>Los puertos de las partidas LAN (del 27715 al 27734) están ocupados. Cierra otras partidas o servidores y vuelve a intentarlo.</barolan.error.puertos>
+  <barolan.error.puertos>Los puertos de las partidas LAN (del 27715 al 27734) están ocupados. Cierra otras partidas y vuelve a intentarlo.</barolan.error.puertos>
   <barolan.error.nadie.titulo>No contesta nadie</barolan.error.nadie.titulo>
   <barolan.error.nadie.texto>No contestó ninguna partida en: [direccion]
 

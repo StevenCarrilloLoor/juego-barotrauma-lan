@@ -3,14 +3,19 @@
   <barolan.menu>LAN / VPN game</barolan.menu>
   <barolan.menu.ayuda>Play with your friends over your home network or a VPN, with or without Steam. No internet needed.</barolan.menu.ayuda>
   <barolan.titulo>LAN / VPN game</barolan.titulo>
-  <barolan.nombre.nota>Always use the same one: that is how the campaign knows you.</barolan.nombre.nota>
+  <barolan.nombre>Your name</barolan.nombre>
+  <barolan.nombre.nota>Don't change it halfway through a campaign.</barolan.nombre.nota>
+  <barolan.nombre.nota.corta>Don't change it mid-campaign.</barolan.nombre.nota.corta>
   <barolan.nombre.ayuda>LAN games recognize you by your name. If you change it, an ongoing campaign will treat you as someone else.</barolan.nombre.ayuda>
 
   <barolan.crear.titulo>Create a game</barolan.crear.titulo>
+  <barolan.crear.frase>Your friends join yours</barolan.crear.frase>
   <barolan.crear.nombre>Game name</barolan.crear.nombre>
   <barolan.crear.contrasena>Password (optional)</barolan.crear.contrasena>
-  <barolan.crear.redes>They can join through: [redes].
-Once it is created you get the address to send them.</barolan.crear.redes>
+  <barolan.crear.quien>Who can join</barolan.crear.quien>
+  <barolan.crear.sinvpn>Is your friend playing from another home? Both of you install the same VPN: ZeroTier, Radmin VPN or Tailscale.</barolan.crear.sinvpn>
+  <barolan.crear.nota>Create it and you get the address for your friends.</barolan.crear.nota>
+  <barolan.crear.nota.corta>You will get the address.</barolan.crear.nota.corta>
   <barolan.crear.boton>Create game</barolan.crear.boton>
   <barolan.crear.pordefecto>[jugador]'s game</barolan.crear.pordefecto>
 
@@ -19,26 +24,41 @@ Once it is created you get the address to send them.</barolan.crear.redes>
   <barolan.unirse.ninguna>None found yet. Still looking.</barolan.unirse.ninguna>
   <barolan.unirse.revisa>Check that your friend has already created the game and that you are both on the same network, or inside the same VPN network.</barolan.unirse.revisa>
   <barolan.unirse.cuantas>Games found: [n]</barolan.unirse.cuantas>
-  <barolan.unirse.direccion>Not listed? Paste the address you were sent:</barolan.unirse.direccion>
+  <barolan.unirse.actualizar>Search again</barolan.unirse.actualizar>
+  <barolan.unirse.direccion>Not listed? Paste its address here:</barolan.unirse.direccion>
   <barolan.unirse.boton>Join</barolan.unirse.boton>
-  <barolan.unirse.otraversion>Different version: [suya]</barolan.unirse.otraversion>
-  <barolan.unirse.llena>full</barolan.unirse.llena>
-  <barolan.unirse.jugando>playing a round</barolan.unirse.jugando>
+  <barolan.unirse.sala>In the lobby</barolan.unirse.sala>
+  <barolan.unirse.llena>Full</barolan.unirse.llena>
+  <barolan.unirse.jugando>Playing</barolan.unirse.jugando>
+  <barolan.unirse.otra>Other version</barolan.unirse.otra>
+  <barolan.unirse.versiones>It uses [suya] and you use [mia]</barolan.unirse.versiones>
+  <barolan.unirse.otraversion>Other version: [suya]</barolan.unirse.otraversion>
   <barolan.unirse.version>That game runs Barotrauma [suya] and you have [mia]. Both must be on the same version.</barolan.unirse.version>
   <barolan.unirse.enronda>A round is in progress. You can join and wait in the lobby.</barolan.unirse.enronda>
+
+  <barolan.destino.va>You will join</barolan.destino.va>
+  <barolan.destino.clave>(asks for a password)</barolan.destino.clave>
+  <barolan.destino.cola>(you will queue)</barolan.destino.cola>
+  <barolan.destino.ninguno>Pick a game or paste an address.</barolan.destino.ninguno>
+  <barolan.destino.version>You can't join: both of you need the same version.</barolan.destino.version>
 
   <barolan.red.estepc>This computer</barolan.red.estepc>
   <barolan.red.local>Local network</barolan.red.local>
   <barolan.red.vpn>Other VPN</barolan.red.vpn>
+  <barolan.red.casa>anyone in your home</barolan.red.casa>
+  <barolan.red.tured>anyone in your network</barolan.red.tured>
 
   <barolan.creando.titulo>Creating the game</barolan.creando.titulo>
-  <barolan.creando.texto>Starting the server. It usually takes a few seconds, a bit longer with many mods.</barolan.creando.texto>
-  <barolan.creando.permiso>If Windows asks about “DedicatedServer”, tick both boxes and accept: otherwise your friends cannot join. If you can't see the prompt, it may be behind the game (Alt+Tab).</barolan.creando.permiso>
+  <barolan.creando.texto>It usually takes a few seconds, a bit longer with many mods.</barolan.creando.texto>
+  <barolan.creando.permiso>If Windows asks about “DedicatedServer”, tick both boxes and accept.</barolan.creando.permiso>
+  <barolan.creando.permiso.nota>Otherwise your friends can't join. If you can't see the prompt, it may be behind the game (Alt+Tab).</barolan.creando.permiso.nota>
   <barolan.buscando.titulo>Looking for the game</barolan.buscando.titulo>
 
   <barolan.invitar.titulo>Your game is open</barolan.invitar.titulo>
-  <barolan.invitar.texto>Your friends will see it under “LAN / VPN game”. If they don't, send them these addresses: the game tries them all and joins through the one that works. You can see them again with Esc, under “Invite friends”.</barolan.invitar.texto>
-  <barolan.invitar.nolista>Send these addresses to your friends: this time the game won't show up in their list by itself. They can paste them under “LAN / VPN game”; if that doesn't work either, look for a newer version of this mod. You can see the addresses again with Esc, under “Invite friends”.</barolan.invitar.nolista>
+  <barolan.invitar.frase>Send this to your friends, through any chat you use:</barolan.invitar.frase>
+  <barolan.invitar.nota>They may already see it under “LAN / VPN game”. To see this again, press Esc and then “Invite friends”.</barolan.invitar.nota>
+  <barolan.invitar.nolista>This time it won't show up in their list by itself: they have to paste the address under “LAN / VPN game”. If that doesn't work either, look for a newer version of this mod.</barolan.invitar.nolista>
+  <barolan.invitar.otravez>To see this again, press Esc and then “Invite friends”.</barolan.invitar.otravez>
   <barolan.invitar.sinred>This computer is not on any network. Connect to Wi-Fi, a cable or your VPN.</barolan.invitar.sinred>
   <barolan.invitar.copiar>Copy addresses</barolan.invitar.copiar>
   <barolan.invitar.copiado>Copied</barolan.invitar.copiado>
@@ -49,10 +69,10 @@ Once it is created you get the address to send them.</barolan.crear.redes>
   <barolan.invitar.nosesabe>Could not check whether Windows lets other players in. If someone can't join, go to “Allow an app through Windows Firewall”, find “DedicatedServer” and tick both Private and Public.</barolan.invitar.nosesabe>
 
   <barolan.error.crear>The game could not be created</barolan.error.crear>
-  <barolan.error.tarda>The server did not answer within two minutes. Try again; if it keeps happening, try with fewer mods.</barolan.error.tarda>
+  <barolan.error.tarda>The game did not start within two minutes. Try again; if it keeps happening, try with fewer mods.</barolan.error.tarda>
   <barolan.error.sinmod>This mod does not work with your version of Barotrauma. Look for a newer version of the mod. Your settings and campaigns were not touched.</barolan.error.sinmod>
   <barolan.error.incompleto>A part of the mod is missing or damaged (an antivirus sometimes deletes it). Close the game and copy the whole “Barotrauma LAN” folder again. Your settings and campaigns were not touched.</barolan.error.incompleto>
-  <barolan.error.puertos>The ports for LAN games (27715 to 27734) are in use. Close other games or servers and try again.</barolan.error.puertos>
+  <barolan.error.puertos>The ports for LAN games (27715 to 27734) are in use. Close other games and try again.</barolan.error.puertos>
   <barolan.error.nadie.titulo>Nobody answers</barolan.error.nadie.titulo>
   <barolan.error.nadie.texto>No game answered at: [direccion]
 

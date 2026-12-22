@@ -56,12 +56,20 @@ internal sealed class Anfitrion
         if (!EstaLaParteDelServidor()) { Error(T.De("error.incompleto")); return; }
         pedido = (jugador, partida, Math.Clamp(maximo, MinJugadores, MaxJugadores), contrasena);
         corte = new CancellationTokenSource();
-        cuadro = new GUIMessageBox(T.De("creando.titulo"),
-            // Windows pregunta justo ahora, con el nombre de un programa que nadie conoce: hay que decirlo antes.
-            Cortafuegos.Mirar(Ejecutable) == PermisoDeRed.SinRegla ? T.De("creando.texto") + "\n\n" + T.De("creando.permiso") : T.De("creando.texto"), new[] { TextManager.Get("Cancel") });
+        // Windows pregunta justo ahora, con el nombre de un programa que nadie conoce: hay que decirlo antes.
+        cuadro = CuadroDeCrear(Cortafuegos.Mirar(Ejecutable) == PermisoDeRed.SinRegla);
         cuadro.Buttons[0].OnClicked = (_, _) => { Abandonar(); return true; };
         // El juego necesita tener calculadas las huellas de los submarinos para comparar los del servidor con los suyos.
         paso = Paso.EsperandoSubmarinos;
+    }
+
+    /// <summary>El aviso de mientras se crea. Aparte de <see cref="Crear"/> para poder verlo con la pregunta de Windows y sin ella.</summary>
+    internal static GUIMessageBox CuadroDeCrear(bool preguntaraWindows)
+    {
+        var aviso = new Aviso(T.De("creando.titulo"), T.De("creando.texto"));
+        if (preguntaraWindows) { aviso.Recuadro(T.De("creando.permiso"), T.De("creando.permiso.nota"), 18); }
+        aviso.BotonChico(TextManager.Get("Cancel"), 214, 20);
+        return aviso.Montar();
     }
 
     /// <summary>Una vez por fotograma, en el hilo del juego.</summary>
@@ -223,7 +231,7 @@ internal sealed class Anfitrion
         ReponerAjustes();
     }
 
-    private static void Error(LocalizedString texto) => new GUIMessageBox(T.De("error.crear"), texto);
+    private static void Error(LocalizedString texto) => Aviso.Decir(T.De("error.crear"), texto);
 
     /// <summary>El primer puerto UDP libre desde el de siempre. Se salta el de busqueda.</summary>
     internal static int? PuertoLibre()
@@ -241,27 +249,32 @@ internal sealed class Anfitrion
     {
         List<Red> redes = Direcciones.DeEstePc();
         string invitacion = Direcciones.Invitacion(redes, puerto);
-        LocalizedString direcciones = redes.Count == 0
-            ? T.De("invitar.sinred")
-            : LocalizedString.Join("\n", redes.Take(Direcciones.MaxDirecciones).Select(r => T.Red(r.Tipo) + ":  " + $"{r.Ip}:{puerto}"));
-        LocalizedString permiso = Cortafuegos.Mirar(Ejecutable) switch
-        {
-            PermisoDeRed.Permitido => "",
-            PermisoDeRed.Bloqueado => "\n\n" + T.De("invitar.bloqueado"),
-            PermisoDeRed.SoloEnParte => "\n\n" + T.De("invitar.enparte"),
-            null => "\n\n" + T.De("invitar.nosesabe"),
-            _ => "\n\n" + T.De("invitar.sinregla")
-        };
-        var c = new GUIMessageBox(T.De("invitar.titulo"), T.De(seAnuncia ? "invitar.texto" : "invitar.nolista") + "\n\n" + direcciones + permiso,
-            new[] { T.De("invitar.copiar"), TextManager.Get("OK") }, relativeSize: new Vector2(0.34f, 0.3f),
-            minSize: new Point(420, 260)) { UserData = "barolan.invitar" };
-        c.Buttons[0].Enabled = redes.Count > 0;
-        c.Buttons[0].OnClicked = (boton, _) =>
+        var filas = redes.Take(Direcciones.MaxDirecciones).Select(r => ($"{r.Ip}:{puerto}", $"{T.Red(r.Tipo)}: {T.Quien(r.Tipo)}")).ToList();
+        var aviso = new Aviso(T.De("invitar.titulo"), T.De("invitar.frase"), 0.375f, Aviso.AnchoDeFilas(filas));
+        aviso.Cuadro.UserData = "barolan.invitar";
+        if (filas.Count > 0) { aviso.Direcciones(filas, 12); }
+        else { aviso.Recuadro(T.De("invitar.sinred"), null, 12); }
+        GUIButton copiar = aviso.BotonGrande(T.De("invitar.copiar"), 15);
+        copiar.Enabled = redes.Count > 0;
+        copiar.OnClicked = (boton, _) =>
         {
             Clipboard.SetText(invitacion);
             boton.Text = T.De("invitar.copiado");
             return true;
         };
-        c.Buttons[1].OnClicked = c.Close;
+        string? permiso = Cortafuegos.Mirar(Ejecutable) switch
+        {
+            PermisoDeRed.Permitido => null,
+            PermisoDeRed.Bloqueado => "invitar.bloqueado",
+            PermisoDeRed.SoloEnParte => "invitar.enparte",
+            null => "invitar.nosesabe",
+            _ => "invitar.sinregla"
+        };
+        // Lo que impide entrar, en naranja y antes que la nota: sin arreglarlo, las direcciones no sirven.
+        if (permiso is not null) { aviso.Parrafo(T.De(permiso), GUIStyle.Font, Piezas.Naranja, 14); }
+        if (!seAnuncia) { aviso.Parrafo(T.De("invitar.nolista"), GUIStyle.Font, Piezas.Naranja, 14); }
+        aviso.Parrafo(T.De(seAnuncia ? "invitar.nota" : "invitar.otravez"), GUIStyle.SmallFont, Piezas.Crema, 16);
+        aviso.BotonChico(TextManager.Get("Close"), 190, 14).OnClicked = aviso.Cuadro.Close;
+        aviso.Montar();
     }
 }

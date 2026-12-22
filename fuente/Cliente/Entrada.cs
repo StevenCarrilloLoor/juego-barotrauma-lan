@@ -57,8 +57,9 @@ internal sealed class Entrada
             }
             return await Buscador.QuienContesta(direcciones, EsperaMs, ficha).ConfigureAwait(false);
         }, ficha);
-        cuadro = new GUIMessageBox(T.De("buscando.titulo"), escrito, new[] { TextManager.Get("Cancel") });
-        cuadro.Buttons[0].OnClicked = (_, _) => { Abandonar(); return true; };
+        var aviso = new Aviso(T.De("buscando.titulo"), escrito);
+        aviso.BotonChico(TextManager.Get("Cancel"), 214, 20).OnClicked = (_, _) => { Abandonar(); return true; };
+        cuadro = aviso.Montar();
         return true;
     }
 
@@ -74,7 +75,7 @@ internal sealed class Entrada
         catch (Exception e)     // como hace el juego en su explorador: sin esto, un fallo de red al abrir la conexion cerraria el juego
         {
             DebugConsole.ThrowError("[Partida LAN] No se pudo abrir la conexion", e);
-            new GUIMessageBox(TextManager.Get("Error"), e.Message);
+            Aviso.Decir(TextManager.Get("Error"), e.Message);
         }
     }
 
@@ -88,7 +89,7 @@ internal sealed class Entrada
             cuadro = null;
             if (lista.IsCanceled) { return; }
             if (lista.IsCompletedSuccessfully && lista.Result is { } direccion) { Entrar(jugador, direccion, ""); }
-            else { new GUIMessageBox(T.De("error.nadie.titulo"), T.De("error.nadie.texto", ("[direccion]", escrito))); }
+            else { Aviso.Decir(T.De("error.nadie.titulo"), T.De("error.nadie.texto", ("[direccion]", escrito)), Alignment.TopLeft); }
         }
         // Ya de vuelta en el menu por otro camino: el explorador de servidores vuelve a ser el de siempre.
         else if (VolverAlPanel && GameMain.Client is null) { YaVolvio(); }

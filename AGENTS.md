@@ -2,7 +2,7 @@
 
 **Qué es:** el mod propio de Steven que añade «Partida LAN / VPN» al menú de Barotrauma. **Cuándo leerlo:** antes de tocar
 `fuente\`, `paquete\`, `instalador\` o de compilar. **Estado (2026-12-22):** funciona en el juego real 1.15.41 con dos copias a la vez en
-un PC (29 de 29 casos y 18 de 18 vistas); sin probar entre dos equipos; sin publicar. Lo siguiente: «Qué falta», al final.
+un PC (29 de 29 casos y 18 de 18 vistas, con el panel nuevo); sin probar entre dos equipos; sin publicar. Lo siguiente: «Qué falta», al final.
 
 Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma Laboratorio` (leer su `AGENTS.md` primero).
 
@@ -20,7 +20,7 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Pruebas del instalador, con juegos de mentira en `%TEMP%` | `dotnet test instalador\pruebas` | `Failed: 0` |
 | Pruebas sin juego (`fuente\Comun`) | `dotnet test fuente\pruebas` | `Failed: 0` |
 | Ponerlo en el laboratorio y abrir dos juegos | en el laboratorio: `"$PY" ensayos/lan_preparar.py` | `['c1', 'c2']` |
-| Ver el panel en nueve tamaños y dos idiomas | en el laboratorio: `"$PY" ensayos/lan_vistas.py` (y `estados` para los avisos) | 18 líneas `BIEN`; capturas en `D:\BarotraumaLaboratorio\capturas-lan\vistas\` |
+| Ver el panel en nueve tamaños y dos idiomas | en el laboratorio: `"$PY" ensayos/lan_vistas.py` (y `estados` para los avisos) | 18 líneas `BIEN` (`estados`: 19); capturas en `D:\BarotraumaLaboratorio\capturas-lan\vistas\` |
 | Casos con dos juegos reales | en el laboratorio: `"$PY" ensayos/lan_casos.py <casos>` (lista en su cabecera) | `BIEN <caso>` y salida 0 |
 
 ## Mapa
@@ -28,7 +28,7 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Dónde | Qué |
 |---|---|
 | `fuente\Comun\` | Sin nada del juego, con pruebas: `Protocolo` (anuncio por UDP), `Direcciones` (redes del PC, leer lo que se pega), `SondaPartida` (¿hay servidor en ese puerto?), `Cortafuegos` (solo lee el registro) |
-| `fuente\Cliente\` | `Complemento` (arranque, parches), `Panel` (menú y panel), `Anfitrion` (crear), `Entrada` (unirse), `Buscador` (descubrir partidas), `Preferencias`, `Textos` |
+| `fuente\Cliente\` | `Complemento` (arranque, parches), `Panel` (menú y panel), `Aviso` (todos los cuadros del mod), `Piezas` (rótulos, cajas y botones comunes), `Anfitrion` (crear), `Entrada` (unirse), `Buscador` (descubrir partidas), `Preferencias`, `Textos` |
 | `fuente\Servidor\` | `Complemento` (solo actúa con `-barolan`) y `Respondedor` (contesta en UDP 27716) |
 | `paquete\` | `filelist.xml`, `PluginInfo.xml`, `LEEME.txt` y textos. El español de España se genera del latinoamericano al compilar |
 | `instalador\` | `Motor` (todo lo que lee y escribe en disco, sin ventana), `Ordenes` (`--estado`, `--instalar`, `--desinstalar`, `--buscar`, `--autoprueba`) y la ventana «La esclusa». .NET Framework 4.8, un solo exe con el mod dentro |
@@ -90,6 +90,9 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Proteger los ajustes solo en el servidor | Al cerrar los ajustes con karma «Personalizado», el cliente escribe `Data\karmasettings.xml` | `Parches.KarmaDeSiempre` |
 | Abrir los zócalos solo cuando cambia la lista de redes | Si el de una VPN recién encendida falla, no se reintenta | `Ronda` abre en cada vuelta los que falten |
 | Tirar el `Cambio` que devuelve `Buscador.Recoger` | Avisa una sola vez: la lista se queda con una fila muerta | Sumarlo a `porPintar` |
+| Abrir un aviso con `new GUIMessageBox` | Es medio transparente: los textos del panel se leen por detrás | `Aviso`, que pone un fondo opaco. `lan_vistas.py estados` lo comprueba por píxeles |
+| Dar un alto a botones y casillas del juego | Su estilo lo fija según la pantalla y se ignora | `Piezas.AltoLibre` |
+| Poner color dentro de un texto que lleva un nombre ajeno | El nombre puede traer marcas de color del juego | `OverrideRichTextData` por posición (`Panel.PintarDestino`) |
 | Publicar una compilación nueva | El juego vuelve a enseñar el aviso de código a cada usuario (compara la huella) | Decirlo en las notas. **Nunca** escribir en `Data\approvedassemblies.xml` por él |
 
 ## El instalador (`instalador\`)
@@ -149,8 +152,8 @@ pausa (`nombre` y `nombre_cambiado`) eran de las pruebas. Batería entera y vist
 
 En este orden:
 
-1. **Panel del juego:** lienzo APROBADO por Steven el 22-dic-2026 (artefacto privado «Partida LAN / VPN»; el enlace, en la memoria del proyecto;
-   capturas en `obra\lienzo-panel\`). Se está pasando a `Panel.cs`; después, `lan_casos.py` y `lan_vistas.py` enteros.
+1. **Panel del juego: HECHO** (22-dic-2026) según el lienzo aprobado (capturas en `obra\lienzo-panel\`); revisado por quien no lo escribió, 29 casos y 18 + 19
+   vistas bien sobre la última compilación.
 2. **Instalador** (`instalador\`): motor hecho y puesto a prueba (106 pruebas). Ventana: APROBADA la dirección A, «La esclusa» (22-dic-2026); encargo en
    `diseno\ENCARGO-INSTALADOR.md`, capturas y fuente del dibujo en `obra\lienzo-instalador\`. Se está programando.
 3. **Instalarlo en el juego de Steven** (dijo que sí el 22-dic-2026), con ese instalador y copia previa de `config_player.xml`. El aviso de código lo acepta Steven.
