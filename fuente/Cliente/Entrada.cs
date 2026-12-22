@@ -91,8 +91,21 @@ internal sealed class Entrada
             else { new GUIMessageBox(T.De("error.nadie.titulo"), T.De("error.nadie.texto", ("[direccion]", escrito))); }
         }
         // Ya de vuelta en el menu por otro camino: el explorador de servidores vuelve a ser el de siempre.
-        else if (VolverAlPanel && GameMain.Client is null) { VolverAlPanel = false; }
+        else if (VolverAlPanel && GameMain.Client is null) { YaVolvio(); }
+        else if (VolverAlPanel && GameMain.Client is { } cliente && SinPartida(cliente))
+        {
+            cliente.Quit();
+            GameMain.Client = null;
+        }
     }
+
+    /// <summary>
+    /// Se cancelo «la partida esta llena» (o la cola). El juego deja ahi su cliente, ya sin conexion, porque cuenta con que se
+    /// salga de su explorador, que lo limpia. Aqui no se ha salido del menu: con el puesto, el panel no hace nada.
+    /// </summary>
+    private static bool SinPartida(GameClient cliente)
+        => cliente.ClientPeer is { IsActive: false } && Screen.Selected == GameMain.MainMenuScreen
+           && !CoroutineManager.IsCoroutineRunning("WaitInServerQueue") && GUIMessageBox.VisibleBox is null;
 
     public void Abandonar()
     {
@@ -102,5 +115,13 @@ internal sealed class Entrada
         cuadro = null;
     }
 
-    public void YaVolvio() => VolverAlPanel = false;
+    /// <summary>
+    /// Se acabo esa partida. Si se estaba en su cola y la cerraron, el juego no para la cola: seguiria llamando a una partida que
+    /// ya no existe y, al rendirse, echaria al jugador de la siguiente.
+    /// </summary>
+    public void YaVolvio()
+    {
+        VolverAlPanel = false;
+        CoroutineManager.StopCoroutines("WaitInServerQueue");
+    }
 }

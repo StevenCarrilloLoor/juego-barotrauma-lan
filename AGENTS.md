@@ -2,7 +2,7 @@
 
 **Qué es:** el mod propio de Steven que añade «Partida LAN / VPN» al menú de Barotrauma. **Cuándo leerlo:** antes de tocar
 `fuente\`, `paquete\` o de compilar. **Estado (2026-12-22):** funciona en el juego real 1.15.41 con dos copias a la vez en
-un PC; sin probar entre dos equipos; sin publicar. **En pausa con dos casos en rojo: ver «Dónde se paró», al final.**
+un PC (29 de 29 casos y 18 de 18 vistas); sin probar entre dos equipos; sin publicar. Lo siguiente: «Qué falta», al final.
 
 Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma Laboratorio` (leer su `AGENTS.md` primero).
 
@@ -47,9 +47,9 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
      el puerto no prueba que sea su servidor ni que lleve el mod. Si no aparece en 15 s, lo cierra, lo dice (`error.incompleto`) y
      repone `serversettings.xml`. Y si a la carpeta le falta `BarotraumaLAN.Servidor.dll`, lo dice sin arrancar nada.
    - Al dueño no se le pide su contraseña (comodidad: si falla, sigue) y se contesta a quien pregunta «¿hay partida?».
-3. **Unirse:** `Buscador` pregunta en cada red (difusión, una a una en redes /24, las ya conocidas y los compañeros que
-   dice `tailscale status`). La IP de una partida es la de quien contesta, nunca la que diga el mensaje. Topes contra quien
-   conteste sin parar: 4 partidas por equipo, 60 en total, 300 respuestas en cola y la lista se repinta cada 250 ms.
+3. **Unirse:** `Buscador` pregunta en cada red (difusión, una a una en redes /24, las ya conocidas, las que están en la lista
+   y los compañeros que dice `tailscale status`, que se repite cada 30 s y al pulsar Actualizar). La IP de una partida es la de
+   quien contesta, nunca la que diga el mensaje. Topes contra quien conteste sin parar: 4 partidas por equipo, 60 en total, 300 respuestas en cola y la lista se repinta cada 250 ms.
 4. **Un solo «Unirse»:** entra en la fila marcada o, si no hay ninguna, en la dirección escrita. Usar una quita la otra. Con una
    sola partida compatible sale ya marcada, salvo que se esté usando la casilla. Lo decide `Panel.Elegir` en cada fotograma.
 5. Puertos: 27715 la partida (si está ocupado, el siguiente libre hasta 27734, sin usar 27716) y 27716 la búsqueda.
@@ -77,6 +77,13 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Dejar colgado de `GUI.PauseMenu` un botón del mod | El juego guarda ese menú aunque esté cerrado: al desactivar el mod sale «the code in the following mods still hasn't unloaded» | Quitarlo en `Dispose` (`BotonInvitar`) |
 | Recibir UDP con un búfer menor que el datagrama | Windows da error y la pausa de 50 ms deja sin sitio a las respuestas buenas | Búfer de 65536 |
 | Contar el ping como cambio de la lista | Se rehacen las filas a cada ronda y se pierde el clic que caiga en medio | Solo repintar por lo que se ve |
+| Dar por viva una partida porque conteste por otra red | La fila se queda para siempre con la dirección muerta y «Unirse» no entra | `VistaMs` es solo de `Direccion`; a los 6 s callada, pasa a la que conteste |
+| Fiarse de que el juego limpia `GameMain.Client` al rechazar una partida llena | Lo deja puesto, sin conexión (cuenta con que se salga de su explorador): los botones del panel se ven encendidos y no hacen nada | `Entrada.SinPartida` lo suelta cuando ya no hay cuadro ni cola |
+| Dejar que el juego acabe solo con la cola de una partida llena | Si el anfitrión la cierra, la cola sigue llamando y a los 200 s echa al jugador de la partida siguiente (LEÍDO; que sigue viva, medido) | `Entrada.YaVolvio` para `WaitInServerQueue` |
+| Encontrar una partida barriendo la red y no volver a preguntarle | Si el punto de acceso no pasa la difusión, se va de la lista a los 9 s | `Buscador.vistas`: a las de la lista se les pregunta en cada ronda |
+| Cambiar solo `MultiplayerPreferences.PlayerName` | El explorador del juego tiene su casilla propia y, al pasar por allí, escribe con ella el nombre: el jugador perdería su personaje de la campaña | `TomarNombre` pone también `ServerListScreen.ClientNameBox` |
+| Proteger los ajustes solo en el servidor | Al cerrar los ajustes con karma «Personalizado», el cliente escribe `Data\karmasettings.xml` | `Parches.KarmaDeSiempre` |
+| Abrir los zócalos solo cuando cambia la lista de redes | Si el de una VPN recién encendida falla, no se reintenta | `Ronda` abre en cada vuelta los que falten |
 | Tirar el `Cambio` que devuelve `Buscador.Recoger` | Avisa una sola vez: la lista se queda con una fila muerta | Sumarlo a `porPintar` |
 | Publicar una compilación nueva | El juego vuelve a enseñar el aviso de código a cada usuario (compara la huella) | Decirlo en las notas. **Nunca** escribir en `Data\approvedassemblies.xml` por él |
 
@@ -110,26 +117,19 @@ SIN COMPROBAR: dos equipos distintos (y por tanto la difusión y el cortafuegos 
 - Diseño aprobado por Steven con `/design`.
 - Prueba entre dos equipos.
 
-## Dónde se paró (2026-12-22, 13:46, pausa pedida por Steven)
+## Qué falta (2026-12-22, tarde)
 
-Una revisión independiente del código dio 8 fallos menores, todos confirmados. Arreglados en esta compilación (la instalada en s1, c1 y c2):
-servidor sin su DLL, karma y vetados compartidos, botón que impedía descargar el mod, paquetes enormes, ping, `Recoger`, puerto cogido por otra copia
-del juego y nombre cambiado fuera del panel.
+Hecho hoy: dos revisiones independientes del código y todos sus fallos confirmados, arreglados y con su caso en el laboratorio. Los dos rojos de la
+pausa (`nombre` y `nombre_cambiado`) eran de las pruebas. Batería entera y vistas repetidas sobre la última compilación: todo BIEN.
 
-| Caso del laboratorio | Con los arreglos |
-|---|---|
-| `sin_pieza`, `sin_steam`, `desactivar`, `enormes`, `ping` | BIEN; con la versión anterior los cinco fallaban |
-| `nombre_cambiado` | **MAL**: «sale el nuevo: false». SUPUESTO: la prueba no llega a salir del panel (`Visible` sigue en true), y el nombre se relee al volver a abrirlo. Comprobarlo yendo de verdad al explorador de servidores |
-| `nombre` (corrido justo después) | **MAL**: en 20 s no llegó «el rechazo». Antes de estos arreglos pasaba. Causa SIN averiguar: correrlo solo, recién abiertos los juegos, para saber si es arrastre del caso anterior o un fallo de `Panel.TomarNombre` / `Entrada.Entrar`, que cambiaron |
-| Los demás casos y `lan_vistas.py` | BIEN antes de estos arreglos; **sin repetir** después. El puerto cogido por otra copia y `Recoger` no tienen prueba propia |
+En este orden:
 
-Para retomar, desde `..\Barotrauma Laboratorio` (Git Bash):
+1. Steven lanza `/design` con `diseno\ENCARGO.md` y aprueba el lienzo; después se pasa a `Panel.cs`.
+2. Prueba entre dos equipos (con el amigo o un segundo PC): difusión, cortafuegos y VPN de verdad, y «Copiar direcciones».
+3. Instalador `.exe` con logo, y licencia (decide Steven).
+4. Subir y publicar: `revisar_secretos.py` en los dos repositorios y `git push`, solo con el sí de Steven (este es público).
+5. Mudar el proyecto a `Juegos\Barotrauma\Mods\` con la sesión de GitHub y carpetas.
 
-```bash
-export PYTHONIOENCODING=utf-8 PYTHONUNBUFFERED=1 PY=/d/BarotraumaLaboratorio/venv/Scripts/python.exe
-"$PY" ensayos/lan_preparar.py --misma && "$PY" ensayos/lan_casos.py nombre
-```
-
-Después, en este orden: arreglar esos dos; la batería entera y `lan_vistas.py`; `revisar_secretos.py` y `git push` de los dos repositorios (hay commits
-locales sin subir); informe a Steven con el encargo de `/design` (`diseno\ENCARGO.md`, cambiando `<RUTA COMPLETA DE ESTE PROYECTO>`; las capturas ya
-son las nuevas); mover el proyecto a `Juegos\Barotrauma\Mods\` con la sesión de GitHub y carpetas; preguntar por la licencia.
+Sin caso propio: reintentar el zócalo de una VPN recién encendida (habría que apagar y encender la de Steven). Conocido y sin arreglar: si otra copia del
+juego coge el puerto justo al crear, sale el aviso del juego «The server process has crashed»; a la segunda se crea (`puerto_robado`). Y quien entre en
+una partida LAN por la conexión directa del explorador del juego, no por el panel, y cambie el karma «Personalizado», escribe el suyo de siempre.

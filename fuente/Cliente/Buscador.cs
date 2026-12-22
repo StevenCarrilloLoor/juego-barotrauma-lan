@@ -19,7 +19,7 @@ internal sealed class Encontrada
     public required Anuncio Anuncio;
     public required IPEndPoint Direccion;
     public TipoDeRed? Red;          // null: este mismo PC
-    public long VistaMs;
+    public long VistaMs;            // cuando contesto por ultima vez desde Direccion
 }
 
 /// <summary>
@@ -30,7 +30,7 @@ internal sealed class Encontrada
 /// </summary>
 internal sealed class Buscador : IDisposable
 {
-    private const int CadaMs = 2500, CaducaMs = 9000;
+    private const int CadaMs = 2500, CaducaMs = 9000, CalladaMs = 6000, TailscaleCadaMs = 30_000;
     // Topes para que un equipo de la red que conteste sin parar no pueda llenar la lista ni la memoria.
     private const int MaxPartidas = 60, MaxPorEquipo = 4, MaxEnCola = 300;
 
@@ -40,7 +40,10 @@ internal sealed class Buscador : IDisposable
     private readonly List<IPAddress> conocidas;
     private readonly Dictionary<ulong, Encontrada> partidas = new();
     private volatile IReadOnlyList<IPAddress> tailscale = Array.Empty<IPAddress>();
-    private volatile bool barrer = true, buscadoEnTailscale;
+    /// <summary>Donde estan las partidas de la lista: se les pregunta en cada ronda, no solo cuando se barre la red.</summary>
+    private volatile IReadOnlyList<IPAddress> vistas = Array.Empty<IPAddress>();
+    private volatile bool barrer = true;
+    private long tailscaleMs;       // cuando se le pregunto por ultima vez; 0: hacerlo ya
     private volatile int rondas;
     private volatile List<Red> redes = new();
 
@@ -55,8 +58,12 @@ internal sealed class Buscador : IDisposable
         Task.Run(Bucle);
     }
 
-    /// <summary>Volver a preguntar tambien uno a uno en la red de casa (boton Actualizar).</summary>
-    public void Actualizar() => barrer = true;
+    /// <summary>Volver a preguntar tambien uno a uno en la red de casa y a Tailscale (boton Actualizar).</summary>
+    public void Actualizar()
+    {
+        Interlocked.Exchange(ref tailscaleMs, 0);
+        barrer = true;
+    }
 
     /// <summary>Hilo del juego. Devuelve las partidas vigentes y si algo cambio desde la ultima vez.</summary>
     public (List<Encontrada> Partidas, bool Cambio) Recoger()
@@ -71,28 +78,28 @@ internal sealed class Buscador : IDisposable
                   ?? (tailscale.Contains(l.Origen.Address) ? TipoDeRed.Tailscale : TipoDeRed.OtraVpn);
             if (!partidas.TryGetValue(l.Anuncio.Id, out Encontrada? e))
             {
-                if (partidas.Count >= MaxPartidas || partidas.Values.Count(p => p.Direccion.Address.Equals(l.Origen.Address)) >= MaxPorEquipo) { continue; }
+                if (partidas.Count >= MaxPartidas || !Cabe(l.Origen)) { continue; }
                 partidas[l.Anuncio.Id] = new Encontrada { Anuncio = l.Anuncio, Direccion = l.Origen, Red = red, VistaMs = ahora };
                 cambio = true;
                 continue;
             }
-            // La misma partida por otra red: gana la primera de la lista de redes (local antes que VPN).
-            bool mejor = Orden(red) < Orden(e.Red);
-            if (mejor || l.Origen.Equals(e.Direccion))
-            {
-                cambio |= mejor || e.Anuncio != l.Anuncio;
-                (e.Anuncio, e.Direccion, e.Red) = (l.Anuncio, l.Origen, red);
-            }
-            e.VistaMs = ahora;
+            // La misma partida por otra red: gana la primera de la lista de redes (local antes que VPN) o, si la que habia ya no
+            // contesta, la que contesta. Una respuesta por otro camino no da por viva la direccion que se ensena.
+            bool misma = l.Origen.Equals(e.Direccion);
+            if (!misma && ((Orden(red) >= Orden(e.Red) && ahora - e.VistaMs < CalladaMs) || !Cabe(l.Origen))) { continue; }
+            cambio |= !misma || e.Anuncio != l.Anuncio;
+            (e.Anuncio, e.Direccion, e.Red, e.VistaMs) = (l.Anuncio, l.Origen, red, ahora);
         }
         foreach (var vieja in partidas.Where(p => ahora - p.Value.VistaMs > CaducaMs).Select(p => p.Key).ToList())
         {
             partidas.Remove(vieja);
             cambio = true;
         }
+        if (cambio) { vistas = partidas.Values.Select(p => p.Direccion.Address).Distinct().ToList(); }
         return (partidas.Values.OrderBy(p => p.Anuncio.Nombre, StringComparer.CurrentCultureIgnoreCase).ToList(), cambio);
 
         static int Orden(TipoDeRed? r) => r is null ? -1 : (int)r;
+        bool Cabe(IPEndPoint origen) => partidas.Values.Count(p => p.Direccion.Address.Equals(origen.Address)) < MaxPorEquipo;
     }
 
     private async Task Bucle()
@@ -114,18 +121,20 @@ internal sealed class Buscador : IDisposable
         async Task Ronda()
         {
             List<Red> ahora = Direcciones.DeEstePc();
-            if (!ahora.SequenceEqual(redes))
+            if (!ahora.SequenceEqual(redes)) { redes = ahora; }
+            // Un zocalo por red: con uno solo, Windows manda la difusion por la tarjeta que el quiera. El que no se pueda abrir se
+            // intenta en cada ronda: la direccion de una VPN recien encendida tarda unos segundos en valer.
+            foreach (var z in zocalos.Where(z => z.Red is not null && !ahora.Contains(z.Red)).ToList())
             {
-                // Un zocalo por red: con uno solo, Windows manda la difusion por la tarjeta que el quiera.
-                foreach (var z in zocalos.Skip(1)) { z.Zocalo.Dispose(); }
-                zocalos.RemoveRange(1, zocalos.Count - 1);
-                foreach (Red r in ahora) { Abrir(r.Ip, r); }
-                redes = ahora;
-                barrer = true;
+                z.Zocalo.Dispose();
+                zocalos.Remove(z);
             }
-            if (!buscadoEnTailscale && ahora.Any(r => r.Tipo == TipoDeRed.Tailscale))
+            foreach (Red r in ahora.Where(r => zocalos.All(z => z.Red != r)).ToList()) { barrer |= Abrir(r.Ip, r); }
+            // El amigo puede conectarse a Tailscale con el panel ya abierto.
+            long reloj = Environment.TickCount64, preguntado = Interlocked.Read(ref tailscaleMs);
+            if ((preguntado == 0 || reloj - preguntado > TailscaleCadaMs) && ahora.Any(r => r.Tipo == TipoDeRed.Tailscale))
             {
-                buscadoEnTailscale = true;
+                Interlocked.Exchange(ref tailscaleMs, reloj);
                 _ = Task.Run(BuscarEnTailscale);
             }
             bool uno_a_uno = barrer;
@@ -141,7 +150,7 @@ internal sealed class Buscador : IDisposable
             foreach (var p in preguntas) { if (p.Value < limite) { preguntas.TryRemove(p.Key, out _); } }
         }
 
-        void Abrir(IPAddress ip, Red? red)
+        bool Abrir(IPAddress ip, Red? red)
         {
             var s = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp) { EnableBroadcast = true };
             try
@@ -149,14 +158,17 @@ internal sealed class Buscador : IDisposable
                 if (OperatingSystem.IsWindows()) { s.IOControl(unchecked((int)0x9800000C), new byte[4], null); }
                 s.Bind(new IPEndPoint(ip, 0));
             }
-            catch (SocketException) { s.Dispose(); return; }   // una VPN que se apaga en este momento no estropea las demas
+            catch (SocketException) { s.Dispose(); return false; }   // una VPN que se apaga en este momento no estropea las demas
             zocalos.Add((s, red));
             _ = Escuchar(s);
+            return true;
         }
     }
 
     private IEnumerable<IPAddress> Destinos(Red? red, bool unoAUno)
     {
+        // Si el punto de acceso no pasa la difusion, solo se la encontro barriendo: sin esto se iria de la lista a los 9 segundos.
+        foreach (IPAddress v in vistas) { if (red is null ? IPAddress.IsLoopback(v) : red.Contiene(v)) { yield return v; } }
         if (red is null) { yield return IPAddress.Loopback; yield break; }
         if (red.Difusion is { } difusion) { yield return difusion; }
         if (red.Tipo == TipoDeRed.Tailscale) { foreach (IPAddress a in tailscale) { yield return a; } }
@@ -204,7 +216,9 @@ internal sealed class Buscador : IDisposable
             using Process p = Process.Start(new ProcessStartInfo(exe, "status --json") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!;
             Task<string> salida = p.StandardOutput.ReadToEndAsync();
             if (!p.WaitForExit(4000)) { p.Kill(); return; }
-            tailscale = CompanerosDeTailscale(salida.Result);
+            List<IPAddress> ahora = CompanerosDeTailscale(salida.Result);
+            if (ahora.SequenceEqual(tailscale)) { return; }
+            tailscale = ahora;
             barrer = true;
         }
         catch (Exception e) when (e is IOException or InvalidOperationException or System.ComponentModel.Win32Exception or JsonException or AggregateException) { }

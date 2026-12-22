@@ -44,6 +44,8 @@ public sealed class ComplementoCliente : IBarotraumaPlugin
         var cerrarYa = new HarmonyMethod(typeof(Parches), nameof(Parches.CerrarLoPendiente));
         harmony.Patch(AccessTools.Method(typeof(GameMain), "OnExiting"), prefix: cerrarYa);
         harmony.Patch(AccessTools.Method(typeof(MainMenuScreen), "StartServer"), prefix: cerrarYa);
+        harmony.Patch(AccessTools.Method(typeof(KarmaManager), nameof(KarmaManager.Save)),
+            prefix: new HarmonyMethod(typeof(Parches), nameof(Parches.KarmaDeSiempre)));
         ganchos.RegisterHook<PluginOnPreUpdateDelegate>(EnCadaFotograma);
         pantalla.RegisterResolutionChangeEvent(CambioDePantalla, Panel.Rehacer);
     }
@@ -88,6 +90,12 @@ internal static class Parches
 
     /// <summary>Al salir del juego o al hospedar por la via normal: que no quede un servidor LAN a medio abrir.</summary>
     internal static void CerrarLoPendiente() => ComplementoCliente.Vivo?.Anfitrion.CerrarYa();
+
+    /// <summary>
+    /// Al cerrar los ajustes con el karma «Personalizado», el juego lo guarda tambien desde el cliente, en el fichero de los
+    /// servidores normales. En una partida LAN ya lo guarda el servidor, en el suyo: aqui no se escribe.
+    /// </summary>
+    internal static bool KarmaDeSiempre() => ComplementoCliente.Vivo is not { } vivo || !(vivo.Anfitrion.EsMia || vivo.Entrada.VolverAlPanel);
 
     /// <summary>Quien creo la partida puede volver a ver la direccion para sus amigos en cualquier momento (Esc).</summary>
     internal static void InvitarEnElMenuDePausa()

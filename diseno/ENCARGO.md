@@ -53,5 +53,5 @@ Lienzo a 1920×1080 con el panel sobre el menú y los estados de arriba, y el mi
 ## Después de aprobarlo
 
 1. Pasar el lienzo a `fuente\Cliente\Panel.cs` con las piezas del juego y a `paquete\Textos\` si cambia algún texto.
-2. `lan_vistas.py` (16 líneas `BIEN`), `lan_vistas.py estados` y comparar las capturas con el lienzo.
+2. `lan_vistas.py` (18 líneas `BIEN`), `lan_vistas.py estados` y comparar las capturas con el lienzo.
 3. Renovar `capturas\` si el panel cambió.

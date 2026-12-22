@@ -22,7 +22,7 @@ internal sealed class Panel : IDisposable
     private readonly Entrada entrada;
 
     private MainMenuScreen? menu;
-    private GUIButton? botonDelMenu, crear, unirse;
+    private GUIButton? botonDelMenu, crear, unirse, actualizar;
     private GUIFrame? marco;
     private GUITextBox? jugador, partida, maximo, contrasena, direccion;
     private GUIListBox? lista;
@@ -65,7 +65,7 @@ internal sealed class Panel : IDisposable
             buscador = new Buscador(preferencias.Direcciones());
             rondaPintada = -1;
             // El nombre tambien se cambia en el explorador de servidores y en la sala.
-            if (NombreDeJugador() is var suyo && suyo != nombreVisto) { jugador!.Text = nombreVisto = suyo; }
+            if (NombreDeJugador() is { Length: > 0 } suyo && suyo != nombreVisto) { jugador!.Text = nombreVisto = suyo; }
         }
         var (partidas, cambio) = buscador.Recoger();
         int ronda = Math.Min(buscador.Rondas, 1);
@@ -197,7 +197,7 @@ internal sealed class Panel : IDisposable
     {
         var fila = Fijo(new GUILayoutGroup(new RectTransform(new Vector2(1.0f, 0.075f), columna.RectTransform), isHorizontal: true, childAnchor: Anchor.CenterLeft) { Stretch = true });
         estado = new GUITextBlock(new RectTransform(new Vector2(0.9f, 1.0f), fila.RectTransform), "", font: GUIStyle.SmallFont);
-        new GUIButton(new RectTransform(Vector2.One, fila.RectTransform, scaleBasis: ScaleBasis.BothHeight), style: "GUIButtonRefresh")
+        actualizar = new GUIButton(new RectTransform(Vector2.One, fila.RectTransform, scaleBasis: ScaleBasis.BothHeight), style: "GUIButtonRefresh")
         {
             ToolTip = TextManager.Get("ServerListRefresh"),
             OnClicked = (_, _) => { buscador?.Actualizar(); return true; }
@@ -378,6 +378,9 @@ internal sealed class Panel : IDisposable
             MultiplayerPreferences.Instance.PlayerName = nombre;
             GameSettings.SaveCurrentConfig();
         }
+        // El explorador de servidores tiene su propia casilla y escribe con ella el nombre del juego: vacia o con el de antes, al
+        // pasar por alli se perderia este, y en una campana LAN el nombre es quien eres.
+        if (GameMain.ServerListScreen?.ClientNameBox is { } suya && suya.Text != nombre) { suya.Text = nombre; }
         return true;
     }
 
