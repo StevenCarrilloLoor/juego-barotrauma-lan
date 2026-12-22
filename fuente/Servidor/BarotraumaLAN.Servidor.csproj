@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>BarotraumaLAN.Servidor</AssemblyName>
+    <DefineConstants>$(DefineConstants);SERVER;WINDOWS</DefineConstants>
+    <BuildTarget>Server</BuildTarget>
+    <PlatformName>Windows</PlatformName>
+  </PropertyGroup>
+  <Import Project="..\Mod.props" />
+</Project>

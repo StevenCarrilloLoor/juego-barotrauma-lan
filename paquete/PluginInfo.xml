@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- notsyncedinmultiplayer: cada uno lo lleva para si; no se le exige a quien entre ni lo quita un servidor que no lo tenga. -->
+<PluginInfos notsyncedinmultiplayer="true">
+  <MainAssemblyInfo assemblypath="%ModDir%/Windows/BarotraumaLAN.Cliente.dll" platforms="Windows" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Windows/BarotraumaLAN.Servidor.dll" platforms="Windows" targets="Server" />
+</PluginInfos>

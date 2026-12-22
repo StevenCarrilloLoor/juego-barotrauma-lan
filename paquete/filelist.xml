@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPackage name="Barotrauma LAN" modversion="%VERSION%" gameversion="%JUEGO%" corepackage="false">
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+  <Text file="%ModDir%/Textos/English.xml" />
+  <Text file="%ModDir%/Textos/LatinamericanSpanish.xml" />
+  <Text file="%ModDir%/Textos/CastilianSpanish.xml" />
+</ContentPackage>

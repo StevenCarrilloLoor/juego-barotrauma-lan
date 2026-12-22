@@ -1,73 +1,107 @@
 # Barotrauma LAN
 
-Para jugar a **Barotrauma** con amigos por **red local o red privada** (ZeroTier, Radmin, Hamachi, Tailscale) con el
-**servidor dedicado** que trae el propio juego, tengan o no Steam conectado. No mete nada dentro del juego: son
-guiones de Windows (`.bat` + PowerShell) para el anfitrión y un doble clic para cada amigo.
+Mod para jugar a **Barotrauma** con tus amigos por la **red de casa** o por una **VPN** (ZeroTier, Radmin, Hamachi,
+Tailscale…), con internet o sin él, con Steam abierto o cerrado. Añade la opción **Partida LAN / VPN** al menú principal:
+uno crea la partida y a los demás les aparece en la lista.
 
-Cómo funciona, en una línea: el servidor dedicado del juego se monta en una carpeta aparte con el ajuste
-`RequireAuthentication="False"` (pensado por los propios desarrolladores para red local sin Steam ni Epic), y el
-lanzador del amigo prueba las direcciones del anfitrión (red local y cada VPN), elige la primera que contesta y abre el
-juego con `Barotrauma.exe -connect "<servidor>" <ip>:<puerto>`.
+Es un mod del propio juego: **solo añade una carpeta, no reemplaza ningún archivo**. No reparte el juego: cada persona
+necesita el suyo instalado.
 
-## Estado: versión 0.1
+## Qué hace falta
 
-- **Probado en un laboratorio con el juego real** (Barotrauma 1.13.4, en UNA sola máquina): un cliente sin Steam entra
-  al servidor por la IP local, la de la red local y la de cada adaptador de VPN; el sondeo de direcciones no deja
-  rastro en el servidor; la carpeta de servidor que monta `anfitrion\servidor.ps1` arranca.
-- **Sin probar todavía**: entrar desde OTRO PC por una VPN de verdad, y el lanzador del amigo en un PC real.
-- **Pendiente para la 0.2** (ver `AGENTS.md`, aviso de arriba): identidad por nombre para todos por defecto, avisar de
-  la tecla al entrar, sanear nombres, permisos del anfitrión, submarino de fábrica, aviso de MTU de las VPN, el consejo
-  del cortafuegos y un `QUITAR-SERVIDOR.bat` seguro.
+- Windows 10 u 11 y **Barotrauma 1.15.41** o más nuevo (las versiones anteriores no admiten mods de este tipo).
+- **Todos** los que jueguen, con este mod y con la misma versión del juego.
+- Estar en la misma red: el mismo Wi-Fi o cable, o la misma VPN. Con una VPN no basta con tener el mismo programa: uno crea
+  una red en ZeroTier, Radmin, Hamachi… y los demás entran en **esa misma red** antes de abrir el juego.
 
-## Avisos importantes
+La versión de tu juego se ve abajo a la izquierda, en el menú principal.
 
-- **Al terminar de cargar, pulsa una tecla.** El juego se queda en «PRESS ANY KEY TO CONTINUE» y no entra al servidor
-  hasta que alguien pulsa con la ventana delante (después tarda menos de un segundo).
-- **Todos con la misma versión del juego** (los tres primeros números iguales). El lanzador lo comprueba y avisa.
-- **Cortafuegos del anfitrión**: si Windows saca su aviso la primera vez que arranca el servidor, aceptarlo crea reglas
-  que abren TODOS los puertos de ese programa. Es mejor cancelarlo y usar `anfitrion\CORTAFUEGOS-ABRIR-como-administrador.bat`,
-  que abre solo el puerto UDP del servidor (la 0.1 todavía aconseja lo contrario en pantalla; se corrige en la 0.2).
-- **No borres la carpeta del servidor con `Remove-Item -Recurse` de PowerShell**: lleva una unión (enlace) a la carpeta
-  `Content` del juego instalado y podría borrarla. Hasta la 0.2, quítala desde el Explorador de Windows.
-- **Sin autenticación de Steam la identidad es el nombre**: cualquiera que llegue al puerto puede entrar con el nombre
-  de otro. Úsalo solo en tu red local o tu VPN (el servidor se crea como privado) y pon contraseña.
+## Instalación
 
-## Requisitos
+**Descarga:** todavía no hay ninguna versión publicada. Cuando la haya, el zip estará en
+[Releases](https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases). El botón verde *Code → Download ZIP* baja el
+código, no el mod.
 
-- Windows 10 u 11 con **Windows PowerShell 5.1** (viene con Windows). Nada que instalar.
-- **Barotrauma** (Steam, app 602960) instalado en cada PC, en la misma versión (probado con la 1.13.4).
-- Una red común: la misma red local o la misma VPN. Recomendadas **ZeroTier o Radmin** (el paquete más grande del
-  juego, 1406 bytes, se trocea en Tailscale y Hamachi; con un túnel real está sin medir).
-- Anfitrión: unos 150 MB libres para la carpeta del servidor (por defecto `D:\BarotraumaLAN`) y permiso de
-  administrador solo para el fichero del cortafuegos.
+1. Cierra Barotrauma y descomprime el zip del mod (clic derecho → *Extraer todo*).
+2. En Steam: clic derecho en Barotrauma → *Administrar* → *Ver archivos locales*. Se abre la carpeta del juego.
+3. Entra en `LocalMods` y copia ahí la carpeta `Barotrauma LAN` que salió del zip. Debe quedar así:
 
-## Uso
+   ```
+   Barotrauma\
+   ├─ Barotrauma.exe
+   └─ LocalMods\
+      └─ Barotrauma LAN\
+         ├─ filelist.xml
+         ├─ PluginInfo.xml
+         ├─ LEEME.txt
+         ├─ Textos\
+         └─ Windows\
+   ```
 
-**Anfitrión**
-1. `anfitrion\1-ABRIR-SERVIDOR.bat`: la primera vez copia la parte del juego que necesita el servidor a su carpeta
-   (sin tocar la instalación de Steam), escribe su configuración, enseña las direcciones que dar a los amigos y genera
-   el paquete para ellos en `PARA COMPARTIR\`. El servidor se cierra escribiendo `quit` en su ventana.
-2. Una sola vez: `anfitrion\CORTAFUEGOS-ABRIR-como-administrador.bat` (clic derecho, ejecutar como administrador).
-3. Manda a tus amigos el `.zip` de `PARA COMPARTIR\` (unos 23 KB: solo guiones y los datos del servidor).
-4. Para jugar tú: `anfitrion\2-JUGAR-YO.bat`.
+4. Abre el juego → **Modificaciones**. En la lista de la derecha (desactivadas) haz doble clic en **Barotrauma LAN**: pasa
+   a la izquierda. Pulsa **Aplicar**.
+5. El juego avisa de que el mod lleva código. Es un aviso para todos los mods de este tipo; el código de este está aquí,
+   a la vista. Si te fías, pulsa **Entiendo los riesgos y quiero activar las modificaciones**.
 
-**Amigo**
-1. Extrae el `.zip` en cualquier carpeta (no dentro del juego).
-2. Doble clic en `JUGAR-BAROTRAUMA-LAN.bat`. La primera vez pide tu nombre de jugador y lo recuerda.
-3. Si no conecta: `COMPROBAR-SIN-ABRIR-EL-JUEGO.bat` y manda una captura al anfitrión.
+**Cómo saber que funciona:** en el menú principal, debajo de *Hospedar servidor*, aparece **Partida LAN / VPN**.
 
-## Pruebas
+## Jugar
 
-`pruebas\EJECUTAR-PRUEBAS.bat`: 63 pruebas sin el juego (búsqueda del juego y de su versión, direcciones, configuración
-del servidor, paquete, sondeo contra un servidor UDP de mentira). No acreditan nada del juego real: eso lo mide el
-laboratorio.
+**Quien crea la partida:** *Partida LAN / VPN* → *Crear partida*. La primera vez, Windows pregunta por `DedicatedServer`:
+marca **las dos casillas** (redes privadas y públicas) y acepta; si no, los demás no podrán entrar. Si no ves la ventana,
+puede estar detrás del juego (Alt+Tab). Al entrar en la sala salen las direcciones para mandar a tus amigos; vuelven a
+estar en *Esc* → *Invitar amigos*.
 
-## Qué no hace
+**Los demás:** *Partida LAN / VPN*. La partida aparece sola en unos segundos: elígela y pulsa *Unirse*. Si no aparece, pega
+en la casilla de abajo lo que te mandó quien la creó, todo seguido: el juego prueba cada dirección y entra por la que
+funcione.
 
-No incluye ni reparte ficheros del juego (cada jugador usa su copia instalada), no quita ninguna protección y no sale a
-internet: solo usa el ajuste del propio servidor del juego para red local.
+- **Usa siempre el mismo nombre de jugador.** En estas partidas se te reconoce por el nombre, tengas Steam abierto o no.
+- Los permisos que des a alguien (expulsar, elegir submarino…) valen para esa partida: en la siguiente se vuelven a dar.
+- La partida se cierra cuando sale quien la creó. Las campañas quedan guardadas en su equipo.
+- Los ajustes, el karma y los vetados de estas partidas se guardan aparte (`serversettings_lan.xml`, `karmasettings_lan.xml` y
+  `bannedplayers_lan.xml`): los de tus otros servidores no cambian.
 
-## Documentación
+## Si algo falla
 
-- `AGENTS.md`: guía para IAs (ficheros, decisiones, qué está medido y qué no, cómo lo ensaya el laboratorio).
-- `LEEME.txt` (anfitrión) y `amigo\LEEME.txt` (amigos): instrucciones cortas para personas.
+| Qué pasa | Qué hacer |
+|---|---|
+| No sale *Partida LAN / VPN* en el menú | *Modificaciones*: comprueba que **Barotrauma LAN** está a la izquierda, pulsa *Aplicar* y acepta el aviso. Si no está en ninguna lista, la carpeta no quedó donde dice el paso 3 |
+| La partida no aparece a los demás | Que peguen la dirección en la casilla de abajo. En Tailscale y algunas VPN es lo normal |
+| «No contesta nadie» | La dirección está incompleta o es de otro día, la partida está cerrada, no están en la misma red o VPN, o Windows la bloquea (fila siguiente) |
+| Windows bloquea la partida | En el PC de quien la creó: menú Inicio → escribe *Permitir una aplicación* → ábrelo → *Cambiar la configuración* → busca `DedicatedServer` y marca *Privada* y *Pública* |
+| La partida sale en rojo | Tiene otra versión del juego. Actualicen los dos |
+| «El nombre ya está en uso» | Cambia tu *Nombre de jugador* |
+| «Este mod no funciona con tu versión de Barotrauma» | El juego se actualizó. Busca una versión más nueva del mod en *Releases* |
+
+## Quitarlo o actualizarlo
+
+- **Desactivarlo:** *Modificaciones*, doble clic en **Barotrauma LAN** para pasarlo a la derecha, *Aplicar*. El menú vuelve
+  a quedar como estaba.
+- **Quitarlo:** desactívalo, cierra el juego y borra la carpeta `LocalMods\Barotrauma LAN`. Tus campañas no se tocan.
+- **Actualizarlo:** cierra el juego, borra esa carpeta y copia la nueva. El juego vuelve a pedir permiso una vez.
+
+## Seguridad
+
+- Nadie comprueba quién es quién: quien esté en tu red o tu VPN puede entrar con el nombre que quiera, o anunciar una
+  partida con el nombre de la tuya. Pon contraseña si compartes la red con gente que no conoces, no uses ahí una contraseña
+  de otra cosa y no abras estos puertos en el router.
+- La contraseña de la partida queda escrita en `serversettings_lan.xml`, en la carpeta del juego, igual que hace el juego con sus
+  servidores.
+- El mod no se conecta a ningún sitio de internet, no pide administrador y no cambia el cortafuegos: solo mira si Windows
+  bloquea la partida para avisarte.
+- Usa los puertos UDP 27715 (la partida) y 27716 (que aparezca en la lista).
+
+## Cómo se comprobó
+
+Con el juego real 1.15.41 y dos copias abiertas a la vez, manejadas por sus botones: crear, encontrar, entrar por la lista y
+por dirección, contraseña, nombre repetido, sala llena, puertos ocupados, ronda, campaña guardada y retomada, cancelar o cerrar
+el juego a medio crear, un equipo que inunda la red de respuestas falsas y desactivar el mod con el juego abierto. **Todavía no se probó entre dos equipos distintos.**
+
+## Para desarrollar
+
+`compilar.ps1` compila las dos partes y deja el mod en `obra\Barotrauma LAN`; `dotnet test fuente\pruebas` pasa las pruebas
+que no necesitan el juego. Hace falta el SDK de .NET 9. Lo demás, en `AGENTS.md`. La carpeta `guiones-0.1` es la
+primera versión, hecha con guiones de Windows: ya no se usa ni se mantiene.
+
+Mod de aficionados, sin relación con Undertow Games, FakeFish ni Daedalic Entertainment.

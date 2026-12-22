@@ -11,3 +11,6 @@ pruebas/_tmp/
 desktop.ini
 icono.ico
 *.lnk
+
+# Lo que genera compilar.ps1
+obra/

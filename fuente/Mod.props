@@ -1,0 +1,29 @@
+<Project>
+  <!-- Comun a las dos DLL del mod. Se compila contra los ensamblados «publicized» oficiales: el mod necesita clases
+       internas del juego (menu principal, arranque del servidor) que no tienen servicio publico. -->
+  <PropertyGroup>
+    <RootNamespace>BarotraumaLAN</RootNamespace>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="$(JuegoReferencia)" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="$(JuegoReferencia)" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="HarmonyX" Version="2.16.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <!-- La version con la que esta compilado el juego (la trae el). -->
+    <PackageReference Include="System.Collections.Immutable" Version="9.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <Compile Include="..\Comun\**\*.cs" LinkBase="Comun" />
+  </ItemGroup>
+  <!-- Metadatos que exige el cargador de plugins del juego (sin ellos: MissingMetadata). -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GameVersion</_Parameter1>
+      <_Parameter2>$(JuegoReferencia).0</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepositoryUrl</_Parameter1>
+      <_Parameter2>$(RepositoryUrl)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
