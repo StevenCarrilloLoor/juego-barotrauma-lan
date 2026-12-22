@@ -1,0 +1,25 @@
+<Project>
+  <!-- Comun al instalador y a sus pruebas. .NET Framework 4.8: ya viene con Windows 10 y 11, asi el .exe pesa poco y no pide instalar nada. -->
+  <PropertyGroup>
+    <!-- La version es la del mod, que se fija en un solo sitio. -->
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\fuente\Directory.Build.props')), '(?&lt;=&lt;Version&gt;)[^&lt;]+'))</Version>
+    <Company>StevenCarrilloLoor</Company>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NeutralLanguage>es</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Todo lo que genera la compilacion va a obra\ (fuera de git). -->
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\obra\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)..\obra\bin\$(MSBuildProjectName)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

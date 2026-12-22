@@ -1,7 +1,7 @@
 # AGENTS.md — Barotrauma LAN (mod 1.0)
 
 **Qué es:** el mod propio de Steven que añade «Partida LAN / VPN» al menú de Barotrauma. **Cuándo leerlo:** antes de tocar
-`fuente\`, `paquete\` o de compilar. **Estado (2026-12-22):** funciona en el juego real 1.15.41 con dos copias a la vez en
+`fuente\`, `paquete\`, `instalador\` o de compilar. **Estado (2026-12-22):** funciona en el juego real 1.15.41 con dos copias a la vez en
 un PC (29 de 29 casos y 18 de 18 vistas); sin probar entre dos equipos; sin publicar. Lo siguiente: «Qué falta», al final.
 
 Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma Laboratorio` (leer su `AGENTS.md` primero).
@@ -16,6 +16,8 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Para | Orden (desde esta carpeta) | Debe salir |
 |---|---|---|
 | Compilar y montar el mod | `powershell -NoProfile -ExecutionPolicy Bypass -File compilar.ps1` | `Paquete 1.0.0 … obra\Barotrauma LAN` |
+| Compilar el instalador (después del mod: usa el que haya en `obra\Barotrauma LAN`) | `powershell -NoProfile -ExecutionPolicy Bypass -File instalador\compilar.ps1` | la autoprueba en verde e `Instalador 1.0.0 … obra\Barotrauma LAN - Instalar.exe` |
+| Pruebas del instalador, con juegos de mentira en `%TEMP%` | `dotnet test instalador\pruebas` | `Failed: 0` |
 | Pruebas sin juego (`fuente\Comun`) | `dotnet test fuente\pruebas` | `Failed: 0` |
 | Ponerlo en el laboratorio y abrir dos juegos | en el laboratorio: `"$PY" ensayos/lan_preparar.py` | `['c1', 'c2']` |
 | Ver el panel en nueve tamaños y dos idiomas | en el laboratorio: `"$PY" ensayos/lan_vistas.py` (y `estados` para los avisos) | 18 líneas `BIEN`; capturas en `D:\BarotraumaLaboratorio\capturas-lan\vistas\` |
@@ -29,7 +31,10 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | `fuente\Cliente\` | `Complemento` (arranque, parches), `Panel` (menú y panel), `Anfitrion` (crear), `Entrada` (unirse), `Buscador` (descubrir partidas), `Preferencias`, `Textos` |
 | `fuente\Servidor\` | `Complemento` (solo actúa con `-barolan`) y `Respondedor` (contesta en UDP 27716) |
 | `paquete\` | `filelist.xml`, `PluginInfo.xml`, `LEEME.txt` y textos. El español de España se genera del latinoamericano al compilar |
-| `obra\` | Lo compilado. Fuera de git |
+| `instalador\` | `Motor` (todo lo que lee y escribe en disco, sin ventana), `Ordenes` (`--estado`, `--instalar`, `--desinstalar`, `--buscar`, `--autoprueba`) y la ventana «La esclusa». .NET Framework 4.8, un solo exe con el mod dentro |
+| `recursos\` | `logo.ico` y sus dibujos en `logo\`; las letras del instalador en `letras\`, con su licencia OFL |
+| `diseno\` | Encargo de la ventana del instalador: estados, textos y movimiento |
+| `obra\` | Lo compilado y las capturas de los dos lienzos. Fuera de git |
 | `guiones-0.1\` | Primera versión, con guiones `.bat`. Retirada: no mantener ni recomendar |
 
 ## Cómo funciona
@@ -87,6 +92,23 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Tirar el `Cambio` que devuelve `Buscador.Recoger` | Avisa una sola vez: la lista se queda con una fila muerta | Sumarlo a `porPintar` |
 | Publicar una compilación nueva | El juego vuelve a enseñar el aviso de código a cada usuario (compara la huella) | Decirlo en las notas. **Nunca** escribir en `Data\approvedassemblies.xml` por él |
 
+## El instalador (`instalador\`)
+
+- **Qué cambia en el juego:** la carpeta `LocalMods\Barotrauma LAN` y nuestra línea en `<regularpackages>` de `config_player.xml`. Lo demás de ese archivo
+  queda byte a byte igual; poner y quitar lo devuelve idéntico. Copia previa en `<juego>\Respaldos-BarotraumaLAN\<fecha>\` (las cinco últimas).
+- **Todo o nada:** ensaya permisos, espacio y archivos ocupados antes de tocar nada; si falla a mitad, deshace. `Fallo.SinDeshacer` dice lo que no pudo devolver.
+- `Mirar`, `--buscar` y `--estado` solo leen: se pueden usar contra el juego real. `Mirar` también puede lanzar `Fallo`.
+- `Instalar` y `Desinstalar`, fuera del hilo de la ventana. `Paso.Total` es el número real de pasos (hoy 9: ocho archivos y la línea).
+
+| Si haces esto | Pasa esto | Haz esto |
+|---|---|---|
+| Crear `config_player.xml` en un juego sin estrenar | Al abrirlo pregunta el idioma y guarda la lista de mods vacía: el mod desaparece sin avisar (`GameMain.cs:496-530`, LEÍDO) | Copiar solo la carpeta; `Mirar` sigue en `NuncaAbierto` hasta que haya idioma |
+| Dejar la línea del mod dos veces | El juego aborta la carga y desactiva todos los mods (`ContentPackageManager.cs:220-230`, LEÍDO) | Contar como `Apagado`; `Instalar` deja una |
+| Unir `D:` con `steamapps` | Busca en la carpeta del instalador, no en la raíz del disco | `D:\` conserva su barra |
+| Copiar a los respaldos con la ruta entera | Con el juego a más de 141 letras no se podía actualizar ni quitar | Rutas largas en la copia. Tope medido para instalar: 185 letras; quitar, siempre |
+
+Sin resolver: archivos del mod en solo lectura (dice que no hay permiso y no cambia nada) y el mismo mod copiado a mano con otro nombre de carpeta (no se detecta).
+
 ## Comprobado y sin comprobar
 
 MEDIDO el 2026-12-22 (juego 1.15.41, sin Steam, c1 y c2 en un PC, clics simulados dentro del juego): crear en 6–8 s;
@@ -107,6 +129,9 @@ nombre). Lo impide la decisión de Steven de probar «por ahora» sin Steam.
 Riesgo aceptado: en la misma red, alguien puede anunciar una partida haciéndose pasar por otra. No hay a quién preguntar quién es
 quién sin Steam; está dicho en `README.md`, «Seguridad».
 
+Instalador, MEDIDO el 2026-12-22: 106 pruebas; 42 cambios a propósito en el código, cazados los 42; 30.000 ajustes al azar sin daño; 75 cortes a media
+instalación, siempre recuperable; `--buscar` y `--estado` contra el juego real de Steven lo encuentran y no cambian nada.
+
 SIN COMPROBAR: dos equipos distintos (y por tanto la difusión y el cortafuegos de verdad); el botón
 «Copiar direcciones» (escribiría en el portapapeles de Steven); Hamachi y otras VPN; Linux y macOS (el mod es solo Windows).
 
@@ -114,7 +139,7 @@ SIN COMPROBAR: dos equipos distintos (y por tanto la difusión y el cortafuegos 
 
 - Instalador `.exe` con logo (regla de Steven: instalarlo es más que copiar una carpeta). Que **no** acepte por el usuario el
   aviso de código del juego.
-- Diseño aprobado por Steven con `/design`.
+- Diseño con `/design`: los dos lienzos, aprobados por Steven el 2026-12-22. Un cambio visual grande vuelve a pasar por él.
 - Prueba entre dos equipos.
 
 ## Qué falta (2026-12-22, tarde)
@@ -124,11 +149,14 @@ pausa (`nombre` y `nombre_cambiado`) eran de las pruebas. Batería entera y vist
 
 En este orden:
 
-1. Steven lanza `/design` con `diseno\ENCARGO.md` y aprueba el lienzo; después se pasa a `Panel.cs`.
-2. Prueba entre dos equipos (con el amigo o un segundo PC): difusión, cortafuegos y VPN de verdad, y «Copiar direcciones».
-3. Instalador `.exe` con logo, y licencia (decide Steven).
-4. Subir y publicar: `revisar_secretos.py` en los dos repositorios y `git push`, solo con el sí de Steven (este es público).
-5. Mudar el proyecto a `Juegos\Barotrauma\Mods\` con la sesión de GitHub y carpetas.
+1. **Panel del juego:** lienzo APROBADO por Steven el 22-dic-2026 (artefacto privado «Partida LAN / VPN»; el enlace, en la memoria del proyecto;
+   capturas en `obra\lienzo-panel\`). Se está pasando a `Panel.cs`; después, `lan_casos.py` y `lan_vistas.py` enteros.
+2. **Instalador** (`instalador\`): motor hecho y puesto a prueba (106 pruebas). Ventana: APROBADA la dirección A, «La esclusa» (22-dic-2026); encargo en
+   `diseno\ENCARGO-INSTALADOR.md`, capturas y fuente del dibujo en `obra\lienzo-instalador\`. Se está programando.
+3. **Instalarlo en el juego de Steven** (dijo que sí el 22-dic-2026), con ese instalador y copia previa de `config_player.xml`. El aviso de código lo acepta Steven.
+4. Prueba entre dos equipos (con el amigo o un segundo PC): difusión, cortafuegos y VPN de verdad, y «Copiar direcciones».
+5. Licencia (decide Steven) y publicar la versión con el `.exe`. El código ya está subido (22-dic-2026); cada `git push`, con `revisar_secretos.py`.
+6. Mudar el proyecto a `Juegos\Barotrauma\Mods\` con la sesión de GitHub y carpetas.
 
 Sin caso propio: reintentar el zócalo de una VPN recién encendida (habría que apagar y encender la de Steven). Conocido y sin arreglar: si otra copia del
 juego coge el puerto justo al crear, sale el aviso del juego «The server process has crashed»; a la segunda se crea (`puerto_robado`). Y quien entre en

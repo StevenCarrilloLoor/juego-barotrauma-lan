@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- «Barotrauma LAN - Instalar.exe»: un solo archivo, sin DLL al lado ni .config. Se compila con instalador\compilar.ps1, que
+       antes mete el mod en el zip. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Barotrauma LAN - Instalar</AssemblyName>
+    <AssemblyTitle>Instalador de Barotrauma LAN</AssemblyTitle>
+    <Product>Barotrauma LAN</Product>
+    <RootNamespace>BaroLan.Instalador</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('..\recursos\logo.ico')">..\recursos\logo.ico</ApplicationIcon>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <PaqueteDelMod>$(MSBuildThisFileDirectory)..\obra\instalador\mod.zip</PaqueteDelMod>
+    <HuellaDelMod>$(MSBuildThisFileDirectory)..\obra\instalador\mod.sha256</HuellaDelMod>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="pruebas\**" />
+    <EmbeddedResource Include="$(PaqueteDelMod)" LogicalName="BaroLan.Mod.zip" />
+    <EmbeddedResource Include="$(HuellaDelMod)" LogicalName="BaroLan.Mod.sha256" />
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+  <Target Name="HayPaquete" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(PaqueteDelMod)') Or !Exists('$(HuellaDelMod)')" Text="Falta el zip del mod. Compila con instalador\compilar.ps1, que lo prepara." />
+  </Target>
+</Project>
