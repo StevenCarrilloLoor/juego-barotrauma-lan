@@ -2,7 +2,7 @@
 
 **Qué es:** el mod propio de Steven que añade «Partida LAN / VPN» al menú de Barotrauma. **Cuándo leerlo:** antes de tocar
 `fuente\`, `paquete\`, `instalador\` o de compilar. **Estado (2026-12-22):** funciona en el juego real 1.15.41 con dos copias a la vez en
-un PC (29 de 29 casos y 18 de 18 vistas, con el panel nuevo); con instalador propio y puesto en el juego de Steven; sin probar entre dos equipos; sin publicar. Lo siguiente: «Qué falta», al final.
+un PC (29 de 29 casos y 18 de 18 vistas, con el panel nuevo); con instalador propio, puesto en el juego de Steven y **publicado (1.0.0)** en Releases; sin probar entre dos equipos. Lo siguiente: «Qué falta», al final.
 
 Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma Laboratorio` (leer su `AGENTS.md` primero).
 
@@ -159,12 +159,18 @@ aviso de SmartScreen. Del mod, dos equipos distintos (y por tanto la difusión y
 El camino que pidió Steven (22-dic-2026): le pasa a su amigo el enlace del repositorio, descarga el `.exe` y lo abre. Por eso el nombre no lleva espacios (GitHub
 los cambia por puntos) y `README.md` enlaza a `releases/latest/download/<archivo>`: **no cambiar los nombres de los dos archivos** ni marcarla como preliminar (`latest` la ignora).
 
-1. Subir `Version` en `fuente\Directory.Build.props` (el instalador la lee de ahí); compilar el mod y luego el instalador; pruebas del motor, `--recorrido` y, si cambió
+1. Subir `Version` en `fuente\Directory.Build.props` (el instalador la lee de ahí), **aunque solo cambie un texto del mod**: con el mismo número, a quien ya lo tiene le sale
+   «Al mod le faltan archivos» y no «Hay una versión nueva». Compilar el mod y luego el instalador; pruebas del motor, `--recorrido` y, si cambió
    el mod, los casos del laboratorio.
 2. `git push` con `revisar_secretos.py` delante. `obra\` no se revisa sola: buscar en los dos archivos el nombre de usuario y las rutas de este PC.
 3. `gh release create v<versión> obra/Barotrauma-LAN-Instalar.exe obra/Barotrauma-LAN-a-mano.zip --target main --title "Barotrauma LAN <versión>" --notes-file <notas>`: notas con
    qué cambia, que el juego volverá a pedir permiso, lo que no se probó y el SHA-256 del `.exe`.
 4. Comprobarlo como lo hará su amigo: bajar los dos enlaces de `README.md` sin sesión, comparar la huella y pasar `--autoprueba` al archivo bajado.
+5. Ponerla en el juego de Steven (cerrado) con `--instalar <juego>`, decírselo y, en el laboratorio, `lab.py centinela --base`.
+6. Mirar el análisis de SonarCloud, que corre solo en cada `push`: `gh api repos/StevenCarrilloLoor/juego-barotrauma-lan/commits/main/check-runs`.
+   Solo lee PowerShell y XML (medido el 22-dic-2026): su visto bueno no dice nada del C#.
+
+El `.exe` y el zip salen idénticos byte a byte al compilar un clon limpio (`.gitattributes` fija los saltos de línea).
 
 El instalador no acepta por el usuario el aviso de código del juego, y así se queda. Un cambio visual grande vuelve a pasar por `/design`.
 
@@ -180,9 +186,11 @@ En este orden:
 2. **Instalador: HECHO** (22-dic-2026) según la dirección A, «La esclusa»: motor (106 pruebas) y ventana (116 pasos), revisados por quien no los escribió.
    Capturas de la última compilación en `obra\ventana\`; el dibujo, en `obra\lienzo-instalador\`.
 3. **Instalado en el juego de Steven: HECHO** (22-dic-2026, 19:16) con ese instalador: cambió solo `config_player.xml` (cinco líneas), más los ocho archivos del
-   mod y la copia previa. Falta que él lo abra y acepte el aviso de código. Cada compilación nueva: con el juego cerrado, `--instalar <juego>` y decírselo.
+   mod y la copia previa. A las 20:53, los archivos de la 1.0.0 publicada (solo cambiaron cuatro de texto). Falta que él lo abra y acepte el aviso de código.
 4. Prueba entre dos equipos (con el amigo o un segundo PC): difusión, cortafuegos y VPN de verdad, y «Copiar direcciones».
-5. Licencia (decide Steven) y publicar la versión con el `.exe`. El código ya está subido (22-dic-2026); cada `git push`, con `revisar_secretos.py`.
+5. **Publicado: HECHO** (22-dic-2026): [v1.0.0](https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases/tag/v1.0.0), bajado sin sesión y comprobado. Un lector sin contexto
+   recorrió la página antes y se corrigió lo que lo paraba. Decide Steven: la licencia y si se borra `guiones-0.1\` (confunde a quien llega: tiene una carpeta `amigo` con un
+   `.bat` que ya no sirve, y de ahí salen las 42 observaciones de SonarCloud).
 6. Mudar el proyecto a `Juegos\Barotrauma\Mods\` con la sesión de GitHub y carpetas.
 
 Sin caso propio: reintentar el zócalo de una VPN recién encendida (habría que apagar y encender la de Steven). Conocido y sin arreglar: si otra copia del
