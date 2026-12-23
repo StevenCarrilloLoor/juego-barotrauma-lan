@@ -50,7 +50,7 @@
 
   <barolan.creando.titulo>Creando la partida</barolan.creando.titulo>
   <barolan.creando.texto>Suele tardar unos segundos; con muchos mods, un poco más.</barolan.creando.texto>
-  <barolan.creando.permiso>Si Windows pregunta por «DedicatedServer», marca las dos casillas y acepta.</barolan.creando.permiso>
+  <barolan.creando.permiso>Si Windows pregunta por «DedicatedServer», permítelo. Si salen dos casillas, marca las dos.</barolan.creando.permiso>
   <barolan.creando.permiso.nota>Sin eso tus amigos no podrán entrar. Si no ves la ventana, puede estar detrás del juego (Alt+Tab).</barolan.creando.permiso.nota>
   <barolan.buscando.titulo>Buscando la partida</barolan.buscando.titulo>
 
@@ -63,7 +63,7 @@
   <barolan.invitar.copiar>Copiar direcciones</barolan.invitar.copiar>
   <barolan.invitar.copiado>Copiado</barolan.invitar.copiado>
   <barolan.invitar.boton>Invitar amigos</barolan.invitar.boton>
-  <barolan.invitar.sinregla>Falta el permiso de Windows: te va a preguntar por «DedicatedServer». Marca las dos casillas y acepta. Si no ves el aviso, puede estar detrás del juego (Alt+Tab).</barolan.invitar.sinregla>
+  <barolan.invitar.sinregla>Falta el permiso de Windows: te va a preguntar por «DedicatedServer». Permítelo y, si salen dos casillas, marca las dos. Si no ves el aviso, puede estar detrás del juego (Alt+Tab).</barolan.invitar.sinregla>
   <barolan.invitar.bloqueado>Ojo: Windows está bloqueando la partida y nadie de fuera podrá entrar. En «Permitir una aplicación a través del Firewall de Windows», busca «DedicatedServer» y marca Privada y Pública.</barolan.invitar.bloqueado>
   <barolan.invitar.enparte>Ojo: Windows solo deja entrar por un tipo de red. Si alguien no puede, en «Permitir una aplicación a través del Firewall de Windows» busca «DedicatedServer» y marca Privada y Pública.</barolan.invitar.enparte>
   <barolan.invitar.nosesabe>No se pudo comprobar si Windows deja entrar a los demás. Si alguien no puede, en «Permitir una aplicación a través del Firewall de Windows» busca «DedicatedServer» y marca Privada y Pública.</barolan.invitar.nosesabe>

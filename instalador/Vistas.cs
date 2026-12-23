@@ -95,7 +95,7 @@ internal static class Vistas
     private const string Abrir = "abrir", Leer = "leer", Revisar = "revisar", Desinstalar = "desinstalar", Seguir = "seguir", Esperando = "Esperando a que se cierre…";
     private static readonly Accion BotonJugar = new("Jugar", Orden.Jugar), BotonCerrar = new("Cerrar", Orden.Cerrar), Quitar = new("Desinstalar", Orden.Preguntar),
         ComoSeJuega = new("Cómo se juega", Orden.ComoSeJuega), Reintentar = new("Reintentar", Orden.Reintentar);
-    private static readonly Bloque ParaEncontrarla = new(Clase.Pasos, "Abre Steam.", "Clic derecho en Barotrauma > Administrar > Ver archivos locales.", "Copia la ruta de esa ventana y pégala aquí.");
+    private static readonly Bloque ParaEncontrarla = new(Clase.Pasos, "Abre Steam.", "Clic derecho en Barotrauma > Administrar > Ver archivos locales.", "En esa ventana, clic en el hueco libre de la barra de arriba y Ctrl+C. Vuelve aquí y pulsa Ctrl+V.");
     private static readonly Bloque ParaJugar = new(Clase.Pasos,
         "La primera vez, el juego avisa de que el mod lleva código. Si te fías, pulsa «Entiendo los riesgos y quiero activar las modificaciones.»",
         "En el menú, entra en Multijugador > Partida\u00A0LAN\u00A0/\u00A0VPN.", "Crea tu partida o elige la de tu amigo.");
@@ -166,7 +166,8 @@ internal static class Vistas
         }
         Bloque[] aviso = s.JuegoProbado || s.VersionJuego is null ? Array.Empty<Bloque>() : new[]
         {
-            new Bloque(Clase.Aviso, $"Tu juego es la {s.VersionJuego} y el mod se probó con la {s.VersionProbada}. "
+            new Bloque(Clase.Aviso, s.JuegoViejo ? $"Tu juego es la {s.VersionJuego} y el mod necesita la {s.VersionProbada} o una más nueva. Actualízalo en Steam antes de jugar."
+                : $"Tu juego es la {s.VersionJuego} y el mod se probó con la {s.VersionProbada}. "
                 + (s.Estado == Estado.Instalado ? "Si no le sirve, el juego lo dirá." : "Puedes instalarlo: si no le sirve, el juego lo dirá."))
         };
         switch (s.Estado)

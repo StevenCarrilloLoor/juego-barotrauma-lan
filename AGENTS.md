@@ -19,7 +19,7 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Compilar el instalador (después del mod: usa el que haya en `obra\Barotrauma LAN`) | `powershell -NoProfile -ExecutionPolicy Bypass -File instalador\compilar.ps1` | la autoprueba en verde e `Instalador 1.0.0 … obra\Barotrauma-LAN-Instalar.exe` |
 | Pruebas del instalador, con juegos de mentira en `%TEMP%` | `dotnet test instalador\pruebas` | `Failed: 0` |
 | La ventana, pulsada por código sobre juegos de mentira (escritorio de Windows aparte: ni se ve ni quita el foco) | `& "obra\Barotrauma-LAN-Instalar.exe" --recorrido obra\ventana\recorrido` | salida 0; en `recorrido.txt`, 116 `BIEN` y `RECORRIDO: TODO BIEN` |
-| Ver sus 40 pantallas | `& "obra\Barotrauma-LAN-Instalar.exe" --captura <carpeta> [100\|150\|200] [ancho alto]` (y `--fotogramas <carpeta>` para el movimiento) | `TODO CABE` en `medidas.txt` a 900×660 |
+| Ver sus 42 pantallas | `& "obra\Barotrauma-LAN-Instalar.exe" --captura <carpeta> [100\|150\|200] [ancho alto]` (y `--fotogramas <carpeta>` para el movimiento) | `TODO CABE` en `medidas.txt` a 900×660 |
 | Pruebas sin juego (`fuente\Comun`) | `dotnet test fuente\pruebas` | `Failed: 0` |
 | Ponerlo en el laboratorio y abrir dos juegos | en el laboratorio: `"$PY" ensayos/lan_preparar.py` | `['c1', 'c2']` |
 | Ver el panel en nueve tamaños y dos idiomas | en el laboratorio: `"$PY" ensayos/lan_vistas.py` (y `estados` para los avisos) | 18 líneas `BIEN` (`estados`: 19); capturas en `D:\BarotraumaLaboratorio\capturas-lan\vistas\` |
@@ -159,7 +159,7 @@ aviso de SmartScreen. Del mod, dos equipos distintos (y por tanto la difusión y
 El camino que pidió Steven (22-dic-2026): le pasa a su amigo el enlace del repositorio, descarga el `.exe` y lo abre. Por eso el nombre no lleva espacios (GitHub
 los cambia por puntos) y `README.md` enlaza a `releases/latest/download/<archivo>`: **no cambiar los nombres de los dos archivos** ni marcarla como preliminar (`latest` la ignora).
 
-1. Subir `Version` en `fuente\Directory.Build.props` y en `instalador\Directory.Build.props`; compilar el mod y luego el instalador; pruebas del motor, `--recorrido` y, si cambió
+1. Subir `Version` en `fuente\Directory.Build.props` (el instalador la lee de ahí); compilar el mod y luego el instalador; pruebas del motor, `--recorrido` y, si cambió
    el mod, los casos del laboratorio.
 2. `git push` con `revisar_secretos.py` delante. `obra\` no se revisa sola: buscar en los dos archivos el nombre de usuario y las rutas de este PC.
 3. `gh release create v<versión> obra/Barotrauma-LAN-Instalar.exe obra/Barotrauma-LAN-a-mano.zip --target main --title "Barotrauma LAN <versión>" --notes-file <notas>`: notas con

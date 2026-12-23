@@ -3,3 +3,5 @@
 *.bat -text
 *.ps1 -text
 *.txt -text
+# Van dentro del mod: con otros saltos de linea, el zip y el .exe salen con otra huella.
+*.xml text eol=lf

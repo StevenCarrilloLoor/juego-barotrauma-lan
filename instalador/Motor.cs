@@ -48,6 +48,8 @@ public sealed class Situacion
     public string VersionMod { get; set; } = "";
     public string VersionProbada { get; set; } = "";
     public bool JuegoProbado { get; set; }
+    /// <summary>Es anterior al de las pruebas: puede no saber cargar mods con codigo, y entonces nadie avisaria dentro del juego.</summary>
+    public bool JuegoViejo { get; set; }
     public bool JuegoAbierto { get; set; }
     /// <summary>El juego tiene el mod en su lista, una sola vez. Cuenta tambien con una version vieja o mas nueva, donde Estado no lo dice.</summary>
     public bool Activo { get; set; }
@@ -116,6 +118,7 @@ public static class Motor
         s.Carpeta = raiz;
         s.VersionJuego = VersionDelJuego(raiz);
         s.JuegoProbado = Comparar(s.VersionJuego, paquete.Juego) == 0;
+        s.JuegoViejo = s.VersionJuego is not null && Comparar(s.VersionJuego, paquete.Juego) < 0;
         s.JuegoAbierto = JuegoAbierto(raiz);
         s.SePuedeEscribir = SePuedeEscribir(raiz);
 

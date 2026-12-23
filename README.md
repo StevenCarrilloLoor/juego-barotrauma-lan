@@ -5,16 +5,18 @@ internet o sin él, con Steam abierto o cerrado. Uno crea la partida y a los dem
 
 ### [Descargar el instalador](https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases/latest/download/Barotrauma-LAN-Instalar.exe)
 
-Para Windows 10 y 11. Pesa medio mega.
+Para Windows 10 y 11. Pesa medio mega. Este enlace baja siempre la última versión. No uses el botón verde *Code*: baja el código, no el
+instalador.
 
 ![El instalador cuando ya está todo listo: «Listo para jugar», los tres pasos para empezar y el botón «Jugar»](docs/instalador.png)
 
 ## Instalar
 
-Lo hace **cada jugador** en su PC. Todos necesitan Barotrauma instalado, la misma versión del juego y este mod.
+Lo hace **cada jugador** en su PC. Todos necesitan este mod, la misma versión del juego y haber abierto Barotrauma al menos una vez.
 
 1. **Descarga** `Barotrauma-LAN-Instalar.exe` con el enlace de arriba. Si el navegador avisa de que no es una descarga habitual,
-   abre el menú de esa descarga (los tres puntos) y elige **Conservar**.
+   abre el menú de esa descarga (los tres puntos) y elige **Conservar**. Si vuelve a preguntar, **Mostrar más** → **Conservar de todos
+   modos**.
 2. Cierra Barotrauma y **abre el archivo**. Si Windows dice que protegió tu PC, pulsa **Más información** y luego **Ejecutar de todas
    formas**: sale porque el programa no está firmado. No pide administrador ni internet.
 3. Pulsa **Instalar**. Encuentra el juego solo; si no, te dice cómo buscar la carpeta.
@@ -62,14 +64,15 @@ lo deja como estaba.
 ## Antes de jugar
 
 - **La misma red:** el mismo Wi-Fi o cable, o la misma VPN. Con una VPN no basta con tener el mismo programa: uno crea una red en
-  ZeroTier, Radmin, Hamachi… y los demás entran en **esa misma red** antes de abrir el juego.
+  ZeroTier, Radmin, Hamachi… y los demás entran en **esa misma red** antes de abrir el juego. En ZeroTier, quien la creó te pasa el
+  número de la red y, cuando entras, tiene que **autorizarte** en la web de ZeroTier; si no, parece que entraste y no te ves con nadie.
 - **La misma versión del juego:** la 1.15.41 o más nueva (las anteriores no admiten mods de este tipo). Se ve abajo a la izquierda, en el
-  menú principal.
+  menú principal. Para actualizarlo: Steam → *Biblioteca* → Barotrauma → *Actualizar*.
 
 ## Jugar
 
 **Quien crea la partida:** *Partida LAN / VPN* → *Crear partida*. La primera vez, Windows pregunta por `DedicatedServer`:
-marca **las dos casillas** (redes privadas y públicas) y acepta; si no, los demás no podrán entrar. Si no ves la ventana,
+**permítelo** y, si salen dos casillas (redes privadas y públicas), marca las dos; si no, los demás no podrán entrar. Si no ves la ventana,
 puede estar detrás del juego (Alt+Tab). Al entrar en la sala salen las direcciones para mandar a tus amigos; vuelven a
 estar en *Esc* → *Invitar amigos*.
 
@@ -88,20 +91,23 @@ funcione.
 | Qué pasa | Qué hacer |
 |---|---|
 | Windows bloquea el instalador y no deja abrirlo de ninguna forma | Es el *Control inteligente de aplicaciones* de Windows 11, que no admite excepciones para programas sin firmar. Puedes copiar el mod a mano (arriba, «Instalarlo a mano»); no hemos comprobado si también bloquea el mod |
-| No sale *Partida LAN / VPN* en el menú | *Modificaciones*: comprueba que **Barotrauma LAN** está a la izquierda, pulsa *Aplicar* y acepta el aviso. Si no está en ninguna lista, abre el instalador: dirá qué falta |
+| No sale *Partida LAN / VPN* en el menú | *Modificaciones*: comprueba que **Barotrauma LAN** está a la izquierda, pulsa *Aplicar* y acepta el aviso. Si no está en ninguna lista, abre el instalador: dirá qué falta. Si lo copiaste a mano, `filelist.xml` tiene que quedar en `LocalMods\Barotrauma LAN\`, sin otra carpeta en medio. Si tu juego es anterior a la 1.15.41, actualízalo |
 | La partida no aparece a los demás | Que peguen la dirección en la casilla de abajo. En Tailscale y algunas VPN es lo normal |
-| «No contesta nadie» | La dirección está incompleta o es de otro día, la partida está cerrada, no están en la misma red o VPN, o Windows la bloquea (fila siguiente) |
+| «No contesta nadie» | La dirección está incompleta o es de otro día, la partida está cerrada, no están en la misma red o VPN (en ZeroTier, puede faltar que te autoricen), o Windows la bloquea (fila siguiente) |
 | Windows bloquea la partida | En el PC de quien la creó: menú Inicio → escribe *Permitir una aplicación* → ábrelo → *Cambiar la configuración* → busca `DedicatedServer` y marca *Privada* y *Pública* |
 | La partida sale en rojo | Tiene otra versión del juego. Actualicen los dos |
 | «El nombre ya está en uso» | Cambia *Tu nombre*, arriba en el panel |
-| «Este mod no funciona con tu versión de Barotrauma» | El juego se actualizó. Busca una versión más nueva del mod en *Releases* |
+| «Este mod no funciona con tu versión de Barotrauma» | El juego se actualizó. Descarga otra vez el instalador con el enlace de arriba: si ya hay una versión que sirve, es esa |
 
 ## Quitarlo o actualizarlo
 
-Con el juego cerrado, abre el instalador:
+Con el juego cerrado, abre el instalador. Si ya no lo tienes, descárgalo otra vez con el enlace de arriba.
 
-- **Quitarlo:** *Desinstalar*. Quita la carpeta del mod y su línea; tus campañas y tus otros mods no se tocan.
-- **Actualizarlo:** abre el instalador de la versión nueva y pulsa *Actualizar*. El juego vuelve a pedir permiso una vez.
+- **Quitarlo:** *Desinstalar*. Quita la carpeta del mod y su línea; tus campañas y tus otros mods no se tocan. Se quedan las copias de
+  `Respaldos-BarotraumaLAN` y los ajustes de tus partidas LAN (los archivos `*_lan.xml` del juego y `partida-lan.json`, junto a tus
+  partidas guardadas); si quieres, bórralos a mano.
+- **Actualizarlo:** descarga el instalador otra vez, ábrelo y pulsa *Actualizar*. El juego vuelve a pedir permiso una vez. A mano: borra la
+  carpeta vieja y copia la nueva.
 - **Le faltan archivos** (a veces los borra un antivirus): *Reparar*.
 
 Para apagarlo sin quitarlo: en el juego, *Modificaciones*, doble clic en **Barotrauma LAN** para pasarlo a la derecha,
@@ -116,7 +122,7 @@ Para apagarlo sin quitarlo: en el juego, *Modificaciones*, doble clic en **Barot
   servidores.
 - El mod no se conecta a ningún sitio de internet, no pide administrador y no cambia el cortafuegos: solo mira si Windows
   bloquea la partida para avisarte.
-- Usa los puertos UDP 27715 (la partida) y 27716 (que aparezca en la lista).
+- Usa los puertos UDP 27715 (la partida; si está ocupado, el siguiente libre hasta el 27734) y 27716 (que aparezca en la lista).
 
 ## Cómo se comprobó
 

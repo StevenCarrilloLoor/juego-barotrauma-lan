@@ -96,6 +96,13 @@ internal static class Ensayo
         s.JuegoProbado = false;
     }
 
+    private static void Viejo(Situacion s)
+    {
+        s.VersionJuego = "1.13.4.0";
+        s.JuegoProbado = false;
+        s.JuegoViejo = true;
+    }
+
     private static IEnumerable<(string Nombre, Momento Momento)> Estados()
     {
         void Nueva(Situacion s) => s.VersionMod = "1.1.0";
@@ -140,6 +147,8 @@ internal static class Ensayo
         yield return ("X18-enlace", Falla(Disco.PorEnlace(Path.Combine(Carpeta, "LocalMods")), "actualizar"));
         yield return ("X19-ventana-rota", Falla(new Fallo(Motivo.Otro, "NullReferenceException: Referencia a objeto no establecida como instancia de un objeto.", Carpeta), "seguir"));
         yield return ("X20-se-lo-llevaron", Falla(new Fallo(Motivo.NoEsElJuego, "En esa carpeta no estan Barotrauma.exe y Content\\ContentPackages\\Vanilla.xml.", Carpeta), "instalar"));
+        yield return ("X21-juego-viejo", Con(Estado.SinInstalar, Viejo));
+        yield return ("X22-listo-con-juego-viejo", Con(Estado.Instalado, Viejo));
     }
 
     // ---- Capturas ----

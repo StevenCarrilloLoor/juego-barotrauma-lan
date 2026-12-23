@@ -50,7 +50,7 @@
 
   <barolan.creando.titulo>Creating the game</barolan.creando.titulo>
   <barolan.creando.texto>It usually takes a few seconds, a bit longer with many mods.</barolan.creando.texto>
-  <barolan.creando.permiso>If Windows asks about “DedicatedServer”, tick both boxes and accept.</barolan.creando.permiso>
+  <barolan.creando.permiso>If Windows asks about “DedicatedServer”, allow it. If there are two boxes, tick both.</barolan.creando.permiso>
   <barolan.creando.permiso.nota>Otherwise your friends can't join. If you can't see the prompt, it may be behind the game (Alt+Tab).</barolan.creando.permiso.nota>
   <barolan.buscando.titulo>Looking for the game</barolan.buscando.titulo>
 
@@ -63,7 +63,7 @@
   <barolan.invitar.copiar>Copy addresses</barolan.invitar.copiar>
   <barolan.invitar.copiado>Copied</barolan.invitar.copiado>
   <barolan.invitar.boton>Invite friends</barolan.invitar.boton>
-  <barolan.invitar.sinregla>Windows permission is missing: it will ask about “DedicatedServer”. Tick both boxes and accept. If you can't see the prompt, it may be behind the game (Alt+Tab).</barolan.invitar.sinregla>
+  <barolan.invitar.sinregla>Windows permission is missing: it will ask about “DedicatedServer”. Allow it and, if there are two boxes, tick both. If you can't see the prompt, it may be behind the game (Alt+Tab).</barolan.invitar.sinregla>
   <barolan.invitar.bloqueado>Careful: Windows is blocking this game and nobody outside will be able to join. In “Allow an app through Windows Firewall”, find “DedicatedServer” and tick Private and Public.</barolan.invitar.bloqueado>
   <barolan.invitar.enparte>Careful: Windows only lets people in on one type of network. If someone can't join, open “Allow an app through Windows Firewall”, find “DedicatedServer” and tick Private and Public.</barolan.invitar.enparte>
   <barolan.invitar.nosesabe>Could not check whether Windows lets other players in. If someone can't join, go to “Allow an app through Windows Firewall”, find “DedicatedServer” and tick both Private and Public.</barolan.invitar.nosesabe>

@@ -10,14 +10,16 @@ Todos los que jueguen necesitan Windows 10 u 11, este mod y la misma versión de
 de arriba y el mod no le sirve, lo dirá en pantalla.
 
 Con una VPN no basta con tener el mismo programa: uno crea una red en ella y los demás
-entran en ESA MISMA red antes de abrir el juego.
+entran en ESA MISMA red antes de abrir el juego. En ZeroTier, quien la creó pasa el número de
+la red y además tiene que autorizar a cada uno en la web de ZeroTier.
 
 
 JUGAR
 -----
 Quien crea la partida:
   Partida LAN / VPN > Crear partida.
-  La primera vez Windows pregunta por "DedicatedServer": marca LAS DOS casillas y acepta.
+  La primera vez Windows pregunta por "DedicatedServer": PERMÍTELO. Si salen dos casillas
+  (privadas y públicas), marca las dos.
   Si no ves la ventana, puede estar detrás del juego (Alt+Tab).
   Al entrar en la sala salen las direcciones para tus amigos: pulsa "Copiar direcciones" y
   mándaselas. Para volver a verlas: Esc > Invitar amigos.
@@ -66,7 +68,7 @@ SI ALGO FALLA
 - La partida no aparece: pega la dirección en la casilla de abajo. En Tailscale y algunas VPN
   es lo normal.
 - "No contesta nadie": la dirección está incompleta o es de otro día, la partida está cerrada,
-  no están en la misma red o VPN, o Windows la bloquea en el PC de quien la creó. Para
+  no están en la misma red o VPN (en ZeroTier, falta autorizar a alguien), o Windows la bloquea en el PC de quien la creó. Para
   permitirla, en ese PC: menú Inicio, escribe "Permitir una aplicación", ábrelo, pulsa
   "Cambiar la configuración", busca DedicatedServer y marca Privada y Pública.
 - "El nombre ya está en uso": cambia "Tu nombre", arriba en el panel.
@@ -77,8 +79,8 @@ QUITAR O ACTUALIZAR
 -------------------
 Cierra el juego y abre "Barotrauma-LAN-Instalar.exe".
 Quitar:      Desinstalar. Tus campañas y tus otros mods no se tocan.
-Actualizar:  con el instalador de la versión nueva, Actualizar. El juego volverá a pedir
-             permiso una vez.
+Actualizar:  descarga otra vez el instalador, ábrelo y pulsa Actualizar. El juego volverá a
+             pedir permiso una vez.
 Sin el instalador: en Modificaciones, doble clic para pasarlo a la derecha y Aplicar; cierra
 el juego y borra la carpeta LocalMods\Barotrauma LAN.
 

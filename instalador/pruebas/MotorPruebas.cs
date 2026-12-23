@@ -811,12 +811,12 @@ public class InstalarPruebas : ConJuego
 
     // ---- Regla 10: versiones ----
 
-    [Theory, InlineData("1.15.41.0", true), InlineData("1.15.41", true), InlineData("1.15.40.0", false), InlineData("1.16.0.0", false)]
-    public void OtraVersionDelJuegoAvisaPeroNoImpide(string probada, bool igual)
+    [Theory, InlineData("1.15.41.0", true, false), InlineData("1.15.41", true, false), InlineData("1.15.40.0", false, false), InlineData("1.16.0.0", false, true)]
+    public void OtraVersionDelJuegoAvisaPeroNoImpide(string probada, bool igual, bool viejo)
     {
         PonerPaquete(Archivos("1.0.0", probada));
         Situacion s = Motor.Mirar(Raiz);
-        Assert.Equal(("1.15.41.0", probada, igual), (s.VersionJuego, s.VersionProbada, s.JuegoProbado));
+        Assert.Equal(("1.15.41.0", probada, igual, viejo), (s.VersionJuego, s.VersionProbada, s.JuegoProbado, s.JuegoViejo));
         Motor.Instalar(Raiz, null);
         Assert.Equal(Estado.Instalado, Estado);
     }
