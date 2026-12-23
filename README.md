@@ -134,8 +134,7 @@ el juego a medio crear, un equipo que inunda la red de respuestas falsas y desac
 
 `compilar.ps1` compila las dos partes y deja el mod en `obra\Barotrauma LAN`; `dotnet test fuente\pruebas` pasa las pruebas
 que no necesitan el juego. `instalador\compilar.ps1` mete ese mod en `obra\Barotrauma-LAN-Instalar.exe` y
-`dotnet test instalador\pruebas` prueba el instalador con juegos de mentira. Hace falta el SDK de .NET 9. Lo demás, en `AGENTS.md`. La carpeta `guiones-0.1` es la
-primera versión, hecha con guiones de Windows: ya no se usa ni se mantiene.
+`dotnet test instalador\pruebas` prueba el instalador con juegos de mentira. Hace falta el SDK de .NET 9. Lo demás, en `AGENTS.md`.
 
 Las letras del instalador, Bebas Neue y Exo 2, llevan la licencia libre SIL OFL 1.1 (`recursos\letras\LICENCIA.txt`).
 

@@ -38,7 +38,6 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | `recursos\` | `logo.ico` y sus dibujos en `logo\`; las letras del instalador en `letras\`, con su licencia OFL |
 | `diseno\` | Encargo de la ventana del instalador: estados, textos y movimiento |
 | `obra\` | Lo compilado y las capturas de los dos lienzos. Fuera de git |
-| `guiones-0.1\` | Primera versión, con guiones `.bat`. Retirada: no mantener ni recomendar |
 
 ## Cómo funciona
 
@@ -189,8 +188,8 @@ En este orden:
    mod y la copia previa. A las 20:53, los archivos de la 1.0.0 publicada (solo cambiaron cuatro de texto). Falta que él lo abra y acepte el aviso de código.
 4. Prueba entre dos equipos (con el amigo o un segundo PC): difusión, cortafuegos y VPN de verdad, y «Copiar direcciones».
 5. **Publicado: HECHO** (22-dic-2026): [v1.0.0](https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases/tag/v1.0.0), bajado sin sesión y comprobado. Un lector sin contexto
-   recorrió la página antes y se corrigió lo que lo paraba. Decide Steven: la licencia y si se borra `guiones-0.1\` (confunde a quien llega: tiene una carpeta `amigo` con un
-   `.bat` que ya no sirve, y de ahí salen las 42 observaciones de SonarCloud).
+   recorrió la página antes y se corrigió lo que lo paraba. Falta la licencia (decide Steven). Los guiones `.bat` de la 0.1 se borraron el 22-dic-2026 con su sí:
+   confundían a quien llegaba. Están en el historial, hasta el commit `2730272`.
 6. Mudar el proyecto a `Juegos\Barotrauma\Mods\` con la sesión de GitHub y carpetas.
 
 Sin caso propio: reintentar el zócalo de una VPN recién encendida (habría que apagar y encender la de Steven). Conocido y sin arreglar: si otra copia del
