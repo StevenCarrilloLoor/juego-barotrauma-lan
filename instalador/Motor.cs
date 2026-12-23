@@ -36,7 +36,7 @@ public enum Estado
     VersionMasNueva
 }
 
-public enum Motivo { JuegoAbierto, SinPermiso, ArchivoOcupado, SinEspacio, ConfigIlegible, NoEsElJuego, PaqueteDanado, NoSePudoComprobar, Otro }
+public enum Motivo { JuegoAbierto, SinPermiso, ArchivoOcupado, SinEspacio, ConfigIlegible, NoEsElJuego, PaqueteDanado, NoSePudoComprobar, OtraVentana, Enlace, Otro }
 
 public sealed class Situacion
 {
@@ -1101,7 +1101,7 @@ internal sealed class Turno : IDisposable
         throw Ocupado(raiz, null);
     }
 
-    private static Fallo Ocupado(string raiz, Exception? e) => new(Motivo.Otro, "Otra ventana del instalador esta cambiando esta carpeta.", raiz, null, e);
+    private static Fallo Ocupado(string raiz, Exception? e) => new(Motivo.OtraVentana, "Otra ventana del instalador esta cambiando esta carpeta.", raiz, null, e);
 
     public void Dispose()
     {
@@ -1242,7 +1242,7 @@ internal static class Disco
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
     }
 
-    public static Fallo PorEnlace(string ruta) => new(Motivo.Otro, "Es un enlace a otra carpeta y no se toca lo que hay al otro lado.", ruta);
+    public static Fallo PorEnlace(string ruta) => new(Motivo.Enlace, "Es un enlace a otra carpeta y no se toca lo que hay al otro lado.", ruta);
 
     public static bool Iguales(byte[]? a, byte[]? b) => a is null || b is null ? a is null && b is null : a.Length == b.Length && a.SequenceEqual(b);
 

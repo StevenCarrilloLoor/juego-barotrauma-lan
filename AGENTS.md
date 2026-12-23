@@ -18,6 +18,8 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Compilar y montar el mod | `powershell -NoProfile -ExecutionPolicy Bypass -File compilar.ps1` | `Paquete 1.0.0 … obra\Barotrauma LAN` |
 | Compilar el instalador (después del mod: usa el que haya en `obra\Barotrauma LAN`) | `powershell -NoProfile -ExecutionPolicy Bypass -File instalador\compilar.ps1` | la autoprueba en verde e `Instalador 1.0.0 … obra\Barotrauma LAN - Instalar.exe` |
 | Pruebas del instalador, con juegos de mentira en `%TEMP%` | `dotnet test instalador\pruebas` | `Failed: 0` |
+| La ventana, pulsada por código sobre juegos de mentira (escritorio de Windows aparte: ni se ve ni quita el foco) | `& "obra\Barotrauma LAN - Instalar.exe" --recorrido obra\ventana\recorrido` | salida 0; en `recorrido.txt`, 116 `BIEN` y `RECORRIDO: TODO BIEN` |
+| Ver sus 40 pantallas | `& "obra\Barotrauma LAN - Instalar.exe" --captura <carpeta> [100\|150\|200] [ancho alto]` (y `--fotogramas <carpeta>` para el movimiento) | `TODO CABE` en `medidas.txt` a 900×660 |
 | Pruebas sin juego (`fuente\Comun`) | `dotnet test fuente\pruebas` | `Failed: 0` |
 | Ponerlo en el laboratorio y abrir dos juegos | en el laboratorio: `"$PY" ensayos/lan_preparar.py` | `['c1', 'c2']` |
 | Ver el panel en nueve tamaños y dos idiomas | en el laboratorio: `"$PY" ensayos/lan_vistas.py` (y `estados` para los avisos) | 18 líneas `BIEN` (`estados`: 19); capturas en `D:\BarotraumaLaboratorio\capturas-lan\vistas\` |
@@ -31,7 +33,7 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | `fuente\Cliente\` | `Complemento` (arranque, parches), `Panel` (menú y panel), `Aviso` (todos los cuadros del mod), `Piezas` (rótulos, cajas y botones comunes), `Anfitrion` (crear), `Entrada` (unirse), `Buscador` (descubrir partidas), `Preferencias`, `Textos` |
 | `fuente\Servidor\` | `Complemento` (solo actúa con `-barolan`) y `Respondedor` (contesta en UDP 27716) |
 | `paquete\` | `filelist.xml`, `PluginInfo.xml`, `LEEME.txt` y textos. El español de España se genera del latinoamericano al compilar |
-| `instalador\` | `Motor` (todo lo que lee y escribe en disco, sin ventana), `Ordenes` (`--estado`, `--instalar`, `--desinstalar`, `--buscar`, `--autoprueba`) y la ventana «La esclusa». .NET Framework 4.8, un solo exe con el mod dentro |
+| `instalador\` | `Motor` (todo lo que lee y escribe en disco, sin ventana), `Ordenes` (`--estado`, `--instalar`, `--desinstalar`, `--buscar`, `--autoprueba`) y la ventana «La esclusa»: `Vistas` (qué se enseña en cada estado, el único sitio con textos), `Guion` (qué pasa al pulsar), `Ventana`, `Escena` (el dibujo), `Movimiento`, `Maqueta` y `Medidas` (dónde va cada cosa), `Piezas`, `Pincel`, `Letras`; y sus pruebas: `Ensayo`, `Recorrido`, `Tropiezos`. .NET Framework 4.8, un solo exe con el mod dentro |
 | `recursos\` | `logo.ico` y sus dibujos en `logo\`; las letras del instalador en `letras\`, con su licencia OFL |
 | `diseno\` | Encargo de la ventana del instalador: estados, textos y movimiento |
 | `obra\` | Lo compilado y las capturas de los dos lienzos. Fuera de git |
@@ -109,8 +111,16 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Dejar la línea del mod dos veces | El juego aborta la carga y desactiva todos los mods (`ContentPackageManager.cs:220-230`, LEÍDO) | Contar como `Apagado`; `Instalar` deja una |
 | Unir `D:` con `steamapps` | Busca en la carpeta del instalador, no en la raíz del disco | `D:\` conserva su barra |
 | Copiar a los respaldos con la ruta entera | Con el juego a más de 141 letras no se podía actualizar ni quitar | Rutas largas en la copia. Tope medido para instalar: 185 letras; quitar, siempre |
+| Abrir el `.exe` sin órdenes para probarlo | Sale en la pantalla de Steven y puede quitarle el foco | `--recorrido` y `--captura` |
+| Hacer algo pendiente («en cuanto se cierre el juego») sin mirar si se cambió de carpeta | Instala o quita en la que se dejó | `Guion.Elegir` y `Comprobar` sueltan `Pendiente` |
+| Dejar pulsable un botón que acaba de cambiar de función | Un doble clic en «Ver detalles» copiaba encima de lo que la persona tuviera copiado | `Ventana.Bloquear`: 500 ms |
+| Tocar una carpeta de red desde el hilo de la ventana | 21 s parada si el equipo no contesta | Todo por `Task.Run`; a los 400 ms sale «Mirando esa carpeta» |
+| Un fallo nuevo en `Motor` con `Motivo.Otro` | La ventana dice «No sabemos por qué» | Un `Motivo` propio y su frase en `Vistas.Causa` |
 
-Sin resolver: archivos del mod en solo lectura (dice que no hay permiso y no cambia nada) y el mismo mod copiado a mano con otro nombre de carpeta (no se detecta).
+Añadido a lo aprobado: el botón «Mejor no», para arrepentirse de desinstalar mientras se espera a que se cierre el juego, y las pantallas que faltaban en el
+encargo (carpeta que tarda, faltó el idioma, otra ventana, enlace, la ventana falló).
+
+Sin resolver: la búsqueda del juego al abrir no tiene tope de tiempo; archivos del mod en solo lectura (dice que no hay permiso y no cambia nada) y el mismo mod copiado a mano con otro nombre de carpeta (no se detecta).
 
 ## Comprobado y sin comprobar
 
@@ -135,7 +145,8 @@ quién sin Steam; está dicho en `README.md`, «Seguridad».
 Instalador, MEDIDO el 2026-12-22: 106 pruebas; 42 cambios a propósito en el código, cazados los 42; 30.000 ajustes al azar sin daño; 75 cortes a media
 instalación, siempre recuperable; `--buscar` y `--estado` contra el juego real de Steven lo encuentran y no cambian nada.
 
-SIN COMPROBAR: dos equipos distintos (y por tanto la difusión y el cortafuegos de verdad); el botón
+SIN COMPROBAR: del instalador, «Jugar», el portapapeles y el selector de carpetas reales, dos monitores con escalas distintas, lector de pantalla, Windows 10 y el
+aviso de SmartScreen. Del mod, dos equipos distintos (y por tanto la difusión y el cortafuegos de verdad); el botón
 «Copiar direcciones» (escribiría en el portapapeles de Steven); Hamachi y otras VPN; Linux y macOS (el mod es solo Windows).
 
 ## Antes de publicar
@@ -154,8 +165,8 @@ En este orden:
 
 1. **Panel del juego: HECHO** (22-dic-2026) según el lienzo aprobado (capturas en `obra\lienzo-panel\`); revisado por quien no lo escribió, 29 casos y 18 + 19
    vistas bien sobre la última compilación.
-2. **Instalador** (`instalador\`): motor hecho y puesto a prueba (106 pruebas). Ventana: APROBADA la dirección A, «La esclusa» (22-dic-2026); encargo en
-   `diseno\ENCARGO-INSTALADOR.md`, capturas y fuente del dibujo en `obra\lienzo-instalador\`. Se está programando.
+2. **Instalador: HECHO** (22-dic-2026) según la dirección A, «La esclusa»: motor (106 pruebas) y ventana (116 pasos), revisados por quien no los escribió.
+   Capturas de la última compilación en `obra\ventana\`; el dibujo, en `obra\lienzo-instalador\`.
 3. **Instalarlo en el juego de Steven** (dijo que sí el 22-dic-2026), con ese instalador y copia previa de `config_player.xml`. El aviso de código lo acepta Steven.
 4. Prueba entre dos equipos (con el amigo o un segundo PC): difusión, cortafuegos y VPN de verdad, y «Copiar direcciones».
 5. Licencia (decide Steven) y publicar la versión con el `.exe`. El código ya está subido (22-dic-2026); cada `git push`, con `revisar_secretos.py`.

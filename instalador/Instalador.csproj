@@ -19,6 +19,10 @@
     <Compile Remove="pruebas\**" />
     <EmbeddedResource Include="$(PaqueteDelMod)" LogicalName="BaroLan.Mod.zip" />
     <EmbeddedResource Include="$(HuellaDelMod)" LogicalName="BaroLan.Mod.sha256" />
+    <!-- Las letras van enteras y sin tocar, con su licencia: la OFL lo pide. -->
+    <EmbeddedResource Include="..\recursos\letras\BebasNeue-Regular.otf" LogicalName="BaroLan.BebasNeue.otf" />
+    <EmbeddedResource Include="..\recursos\letras\Exo2-SemiBold.otf" LogicalName="BaroLan.Exo2.otf" />
+    <EmbeddedResource Include="..\recursos\letras\LICENCIA.txt" LogicalName="BaroLan.Letras.LICENCIA.txt" />
     <Reference Include="System.IO.Compression" />
   </ItemGroup>
   <Target Name="HayPaquete" BeforeTargets="PrepareForBuild">

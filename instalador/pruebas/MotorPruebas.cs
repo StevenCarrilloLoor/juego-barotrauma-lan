@@ -641,8 +641,8 @@ public class InstalarPruebas : ConJuego
         Enlazar("/J", enlace, otra);
         byte[] config = File.ReadAllBytes(Config);
 
-        Assert.Equal(enlace, Falla(Motivo.Otro, () => Motor.Instalar(Raiz, null)).Ruta);
-        Assert.Equal(enlace, Falla(Motivo.Otro, () => Motor.Desinstalar(Raiz, null)).Ruta);
+        Assert.Equal(enlace, Falla(Motivo.Enlace, () => Motor.Instalar(Raiz, null)).Ruta);
+        Assert.Equal(enlace, Falla(Motivo.Enlace, () => Motor.Desinstalar(Raiz, null)).Ruta);
         Assert.Equal(new[] { "Barotrauma LAN", "importante.txt" }, Directory.GetFileSystemEntries(otra).Select(Path.GetFileName).OrderBy(f => f));
         Assert.Equal(new[] { "importante.txt" }, Directory.GetFileSystemEntries(Path.Combine(otra, "Barotrauma LAN")).Select(Path.GetFileName));
         Assert.Equal(config, File.ReadAllBytes(Config));
@@ -852,8 +852,8 @@ public class InstalarPruebas : ConJuego
         cogido.Wait();
         try
         {
-            Falla(Motivo.Otro, () => Motor.Instalar(Raiz.ToUpperInvariant() + "\\", null));
-            Falla(Motivo.Otro, () => Motor.Desinstalar(Raiz, null));
+            Falla(Motivo.OtraVentana, () => Motor.Instalar(Raiz.ToUpperInvariant() + "\\", null));
+            Falla(Motivo.OtraVentana, () => Motor.Desinstalar(Raiz, null));
             Assert.Equal(antes, Foto());
             Motor.Instalar(otra, null);
         }
