@@ -1,44 +1,42 @@
 # Barotrauma LAN
 
-Mod para jugar a **Barotrauma** con tus amigos por la **red de casa** o por una **VPN** (ZeroTier, Radmin, Hamachi,
-Tailscale…), con internet o sin él, con Steam abierto o cerrado. Añade la opción **Partida LAN / VPN** al menú principal:
-uno crea la partida y a los demás les aparece en la lista.
+Juega a **Barotrauma** con tus amigos por la **red de casa** o por una **VPN** (ZeroTier, Radmin, Hamachi, Tailscale…), con
+internet o sin él, con Steam abierto o cerrado. Uno crea la partida y a los demás les aparece en la lista.
 
-Es un mod del propio juego: **solo añade una carpeta, no reemplaza ningún archivo**. No reparte el juego: cada persona
-necesita el suyo instalado.
+### [Descargar el instalador](https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases/latest/download/Barotrauma-LAN-Instalar.exe)
 
-## Qué hace falta
+Para Windows 10 y 11. Pesa medio mega.
 
-- Windows 10 u 11 y **Barotrauma 1.15.41** o más nuevo (las versiones anteriores no admiten mods de este tipo).
-- **Todos** los que jueguen, con este mod y con la misma versión del juego.
-- Estar en la misma red: el mismo Wi-Fi o cable, o la misma VPN. Con una VPN no basta con tener el mismo programa: uno crea
-  una red en ZeroTier, Radmin, Hamachi… y los demás entran en **esa misma red** antes de abrir el juego.
+![El instalador cuando ya está todo listo: «Listo para jugar», los tres pasos para empezar y el botón «Jugar»](docs/instalador.png)
 
-La versión de tu juego se ve abajo a la izquierda, en el menú principal.
+## Instalar
 
-## Instalación
+Lo hace **cada jugador** en su PC. Todos necesitan Barotrauma instalado, la misma versión del juego y este mod.
 
-**Descarga:** todavía no hay ninguna versión publicada. Cuando la haya, `Barotrauma LAN - Instalar.exe` estará en
-[Releases](https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases). El botón verde *Code → Download ZIP* baja el
-código, no el mod.
+1. **Descarga** `Barotrauma-LAN-Instalar.exe` con el enlace de arriba. Si el navegador avisa de que no es una descarga habitual,
+   abre el menú de esa descarga (los tres puntos) y elige **Conservar**.
+2. Cierra Barotrauma y **abre el archivo**. Si Windows dice que protegió tu PC, pulsa **Más información** y luego **Ejecutar de todas
+   formas**: sale porque el programa no está firmado. No pide administrador ni internet.
+3. Pulsa **Instalar**. Encuentra el juego solo; si no, te dice cómo buscar la carpeta.
+4. Cuando diga *Listo para jugar*, pulsa **Jugar**. La primera vez, el juego avisa de que el mod lleva código. Es un aviso para todos
+   los mods de este tipo; el código de este está aquí, a la vista. Si te fías, pulsa **Entiendo los riesgos y quiero activar las
+   modificaciones**.
 
-1. Cierra Barotrauma y abre **Barotrauma LAN - Instalar.exe**. No pide administrador ni internet. Si Windows dice que
-   protegió tu PC, es porque el programa no está firmado: *Más información* → *Ejecutar de todas formas*.
-2. Encuentra el juego solo. Si no lo encuentra, te dice cómo buscar la carpeta. Pulsa **Instalar**.
-3. Cuando diga *Listo para jugar*, pulsa **Jugar**. La primera vez, el juego avisa de que el mod lleva código. Es un aviso
-   para todos los mods de este tipo; el código de este está aquí, a la vista. Si te fías, pulsa **Entiendo los riesgos y
-   quiero activar las modificaciones**.
+**Cómo saber que funciona:** en el menú principal, debajo de *Explorador de servidores*, aparece **Partida LAN / VPN**.
+
+![El panel «Partida LAN / VPN» dentro del juego: a la izquierda se crea una partida y a la derecha se elige una de la lista](docs/panel.png)
+
+**Solo añade una carpeta: no reemplaza ningún archivo del juego.** Tampoco reparte el juego: cada persona necesita el suyo.
 
 **Qué cambia en tu juego:** añade la carpeta `LocalMods\Barotrauma LAN` y una línea en `config_player.xml`, la lista de mods
 activos. Guarda antes una copia en `Respaldos-BarotraumaLAN`, comprueba archivo por archivo que quedó bien y, si algo falla,
 lo deja como estaba.
 
-**Cómo saber que funciona:** en el menú principal, debajo de *Explorador de servidores*, aparece **Partida LAN / VPN**.
-
 <details>
 <summary>Instalarlo a mano, sin el instalador</summary>
 
-1. Cierra Barotrauma y descomprime el zip del mod (clic derecho → *Extraer todo*).
+1. Descarga [`Barotrauma-LAN-a-mano.zip`](https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases/latest/download/Barotrauma-LAN-a-mano.zip),
+   cierra Barotrauma y descomprímelo (clic derecho → *Extraer todo*).
 2. En Steam: clic derecho en Barotrauma → *Administrar* → *Ver archivos locales*. Se abre la carpeta del juego.
 3. Entra en `LocalMods` y copia ahí la carpeta `Barotrauma LAN` que salió del zip. Debe quedar así:
 
@@ -61,6 +59,13 @@ lo deja como estaba.
 
 </details>
 
+## Antes de jugar
+
+- **La misma red:** el mismo Wi-Fi o cable, o la misma VPN. Con una VPN no basta con tener el mismo programa: uno crea una red en
+  ZeroTier, Radmin, Hamachi… y los demás entran en **esa misma red** antes de abrir el juego.
+- **La misma versión del juego:** la 1.15.41 o más nueva (las anteriores no admiten mods de este tipo). Se ve abajo a la izquierda, en el
+  menú principal.
+
 ## Jugar
 
 **Quien crea la partida:** *Partida LAN / VPN* → *Crear partida*. La primera vez, Windows pregunta por `DedicatedServer`:
@@ -82,6 +87,7 @@ funcione.
 
 | Qué pasa | Qué hacer |
 |---|---|
+| Windows bloquea el instalador y no deja abrirlo de ninguna forma | Es el *Control inteligente de aplicaciones* de Windows 11, que no admite excepciones para programas sin firmar. Puedes copiar el mod a mano (arriba, «Instalarlo a mano»); no hemos comprobado si también bloquea el mod |
 | No sale *Partida LAN / VPN* en el menú | *Modificaciones*: comprueba que **Barotrauma LAN** está a la izquierda, pulsa *Aplicar* y acepta el aviso. Si no está en ninguna lista, abre el instalador: dirá qué falta |
 | La partida no aparece a los demás | Que peguen la dirección en la casilla de abajo. En Tailscale y algunas VPN es lo normal |
 | «No contesta nadie» | La dirección está incompleta o es de otro día, la partida está cerrada, no están en la misma red o VPN, o Windows la bloquea (fila siguiente) |
@@ -121,7 +127,7 @@ el juego a medio crear, un equipo que inunda la red de respuestas falsas y desac
 ## Para desarrollar
 
 `compilar.ps1` compila las dos partes y deja el mod en `obra\Barotrauma LAN`; `dotnet test fuente\pruebas` pasa las pruebas
-que no necesitan el juego. `instalador\compilar.ps1` mete ese mod en `obra\Barotrauma LAN - Instalar.exe` y
+que no necesitan el juego. `instalador\compilar.ps1` mete ese mod en `obra\Barotrauma-LAN-Instalar.exe` y
 `dotnet test instalador\pruebas` prueba el instalador con juegos de mentira. Hace falta el SDK de .NET 9. Lo demás, en `AGENTS.md`. La carpeta `guiones-0.1` es la
 primera versión, hecha con guiones de Windows: ya no se usa ni se mantiene.
 

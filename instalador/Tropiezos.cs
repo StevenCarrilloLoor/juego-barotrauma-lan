@@ -92,20 +92,28 @@ internal sealed partial class Recorrido
     private async Task CarpetaLenta()
     {
         string lenta = Path.Combine(taller, "lenta");
+        // Contesta cuando lo dice la prueba, y no a los tantos segundos: con el equipo cargado, un reloj da fallos que no son.
+        using var contesta = new SemaphoreSlim(0);
+        int contestadas = 0;
         v.Guion.Mira = c =>
         {
-            if (c == lenta) { Thread.Sleep(3000); }
+            if (c == lenta)
+            {
+                contesta.Wait(60000);
+                Interlocked.Increment(ref contestadas);
+            }
             return Motor.Mirar(c);
         };
         v.Guion.Elegir = () => juego;
-        var reloj = Stopwatch.StartNew();
         v.Pegar(lenta);
         await Ensena("una carpeta que tarda: lo dice", "Mirando esa carpeta", "Elegir otra carpeta");
         Ver("   y se sigue leyendo cual", Escrito == lenta);
         Pulsar("Elegir otra carpeta");
         await Listo("se puede elegir otra sin esperarla");
-        Ver($"   a los {reloj.ElapsedMilliseconds} ms", reloj.ElapsedMilliseconds < 2900);
-        await Task.Delay(3000);
+        Ver("   cuando aun no habia contestado", Volatile.Read(ref contestadas) == 0);
+        contesta.Release();
+        await Hasta(() => Volatile.Read(ref contestadas) == 1, 5000);
+        await Task.Delay(300);
         Ver("   y lo que contesta tarde ya no cuenta", v.Maqueta!.Vista.Titulo == "Listo para jugar" && Escrito == juego);
 
         v.Pegar(lenta);
@@ -113,9 +121,12 @@ internal sealed partial class Recorrido
         Tecla(Esc);
         await Listo("Esc deja de mirarla");
         Ver("   con la carpeta de antes en su sitio", Escrito == juego && v.Visible);
+        contesta.Release();
+        await Hasta(() => Volatile.Read(ref contestadas) == 2, 5000);
 
         v.Pegar(lenta);
         await Ensena("y si se la espera", "Mirando esa carpeta", "Elegir otra carpeta");
+        contesta.Release();
         await Ensena("   al contestar dice que hay", "Ahí no está Barotrauma", "Elegir otra carpeta");
         Clic();
         v.Pegar(juego);
@@ -139,9 +150,23 @@ internal sealed partial class Recorrido
     private async Task Reparaciones()
     {
         string roto = Path.Combine(mod, @"Textos\English.xml"), mods = Path.Combine(juego, "LocalMods"), fuera = Path.Combine(taller, "Mods en otro sitio");
-        File.WriteAllText(roto, "roto");
-        v.Guion.Latido(aFondo: true);
-        await Ensena("incompleto", "Al mod le faltan archivos", "Reparar");
+        // Se rompe cuando ya se habia mirado y, antes de que eso acabe, se vuelve a la ventana.
+        using (var soltar = new ManualResetEventSlim())
+        {
+            int veces = 0;
+            v.Guion.Mira = carpeta =>
+            {
+                Situacion s = Motor.Mirar(carpeta);
+                if (Interlocked.Increment(ref veces) == 1) { soltar.Wait(5000); }
+                return s;
+            };
+            await Hasta(() => { v.Guion.Latido(aFondo: true); return Volatile.Read(ref veces) > 0; }, 2000);
+            File.WriteAllText(roto, "roto");
+            v.Guion.Latido(aFondo: true);
+            soltar.Set();
+            await Ensena("volver a la ventana mientras se estaba mirando no se pierde", "Al mod le faltan archivos", "Reparar");
+            v.Guion.Mira = Motor.Mirar;
+        }
         int espera = Turno.EsperaMs;
         Turno.EsperaMs = 300;
         using (new Turno(juego))

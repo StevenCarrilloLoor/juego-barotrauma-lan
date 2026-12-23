@@ -1,4 +1,4 @@
-# Encargo del instalador «Barotrauma LAN - Instalar.exe»
+# Encargo del instalador «Barotrauma-LAN-Instalar.exe»
 
 **Qué es:** el encargo completo de la ventana del instalador (estados, textos, tres direcciones, movimiento). **Cuándo leerlo:** antes de tocar
 `instalador\Ventana.cs`. **Estado (2026-12-22):** dibujado y APROBADO: Steven eligió la A, «La esclusa». Leer también «Cambios hechos al dibujarlo», al final: manda. Los textos y los estados ya valen

@@ -33,7 +33,8 @@ La partida se cierra cuando sale quien la creó. Las campañas se guardan en su 
 
 INSTALAR
 --------
-Lo más fácil: cierra Barotrauma, abre "Barotrauma LAN - Instalar.exe" y pulsa Instalar.
+Lo más fácil: cierra Barotrauma, abre "Barotrauma-LAN-Instalar.exe" y pulsa Instalar.
+Se descarga en https://github.com/StevenCarrilloLoor/juego-barotrauma-lan
 
 A mano, si tienes la carpeta suelta:
 1. Cierra Barotrauma.
@@ -74,7 +75,7 @@ SI ALGO FALLA
 
 QUITAR O ACTUALIZAR
 -------------------
-Cierra el juego y abre "Barotrauma LAN - Instalar.exe".
+Cierra el juego y abre "Barotrauma-LAN-Instalar.exe".
 Quitar:      Desinstalar. Tus campañas y tus otros mods no se tocan.
 Actualizar:  con el instalador de la versión nueva, Actualizar. El juego volverá a pedir
              permiso una vez.

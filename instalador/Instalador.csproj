@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- «Barotrauma LAN - Instalar.exe»: un solo archivo, sin DLL al lado ni .config. Se compila con instalador\compilar.ps1, que
+  <!-- «Barotrauma-LAN-Instalar.exe»: un solo archivo, sin DLL al lado ni .config. Se compila con instalador\compilar.ps1, que
        antes mete el mod en el zip. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>Barotrauma LAN - Instalar</AssemblyName>
+    <AssemblyName>Barotrauma-LAN-Instalar</AssemblyName>
     <AssemblyTitle>Instalador de Barotrauma LAN</AssemblyTitle>
     <Product>Barotrauma LAN</Product>
     <RootNamespace>BaroLan.Instalador</RootNamespace>

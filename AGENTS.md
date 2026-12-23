@@ -16,10 +16,10 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Para | Orden (desde esta carpeta) | Debe salir |
 |---|---|---|
 | Compilar y montar el mod | `powershell -NoProfile -ExecutionPolicy Bypass -File compilar.ps1` | `Paquete 1.0.0 … obra\Barotrauma LAN` |
-| Compilar el instalador (después del mod: usa el que haya en `obra\Barotrauma LAN`) | `powershell -NoProfile -ExecutionPolicy Bypass -File instalador\compilar.ps1` | la autoprueba en verde e `Instalador 1.0.0 … obra\Barotrauma LAN - Instalar.exe` |
+| Compilar el instalador (después del mod: usa el que haya en `obra\Barotrauma LAN`) | `powershell -NoProfile -ExecutionPolicy Bypass -File instalador\compilar.ps1` | la autoprueba en verde e `Instalador 1.0.0 … obra\Barotrauma-LAN-Instalar.exe` |
 | Pruebas del instalador, con juegos de mentira en `%TEMP%` | `dotnet test instalador\pruebas` | `Failed: 0` |
-| La ventana, pulsada por código sobre juegos de mentira (escritorio de Windows aparte: ni se ve ni quita el foco) | `& "obra\Barotrauma LAN - Instalar.exe" --recorrido obra\ventana\recorrido` | salida 0; en `recorrido.txt`, 116 `BIEN` y `RECORRIDO: TODO BIEN` |
-| Ver sus 40 pantallas | `& "obra\Barotrauma LAN - Instalar.exe" --captura <carpeta> [100\|150\|200] [ancho alto]` (y `--fotogramas <carpeta>` para el movimiento) | `TODO CABE` en `medidas.txt` a 900×660 |
+| La ventana, pulsada por código sobre juegos de mentira (escritorio de Windows aparte: ni se ve ni quita el foco) | `& "obra\Barotrauma-LAN-Instalar.exe" --recorrido obra\ventana\recorrido` | salida 0; en `recorrido.txt`, 116 `BIEN` y `RECORRIDO: TODO BIEN` |
+| Ver sus 40 pantallas | `& "obra\Barotrauma-LAN-Instalar.exe" --captura <carpeta> [100\|150\|200] [ancho alto]` (y `--fotogramas <carpeta>` para el movimiento) | `TODO CABE` en `medidas.txt` a 900×660 |
 | Pruebas sin juego (`fuente\Comun`) | `dotnet test fuente\pruebas` | `Failed: 0` |
 | Ponerlo en el laboratorio y abrir dos juegos | en el laboratorio: `"$PY" ensayos/lan_preparar.py` | `['c1', 'c2']` |
 | Ver el panel en nueve tamaños y dos idiomas | en el laboratorio: `"$PY" ensayos/lan_vistas.py` (y `estados` para los avisos) | 18 líneas `BIEN` (`estados`: 19); capturas en `D:\BarotraumaLaboratorio\capturas-lan\vistas\` |
@@ -116,6 +116,8 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Hacer algo pendiente («en cuanto se cierre el juego») sin mirar si se cambió de carpeta | Instala o quita en la que se dejó | `Guion.Elegir` y `Comprobar` sueltan `Pendiente` |
 | Dejar pulsable un botón que acaba de cambiar de función | Un doble clic en «Ver detalles» copiaba encima de lo que la persona tuviera copiado | `Ventana.Bloquear`: 500 ms |
 | Tocar una carpeta de red desde el hilo de la ventana | 21 s parada si el equipo no contesta | Todo por `Task.Run`; a los 400 ms sale «Mirando esa carpeta» |
+| Descartar una revisión porque ya hay otra en marcha (`Guion.Latido`) | Se volvía a la ventana y seguía «Listo para jugar» con un archivo borrado; en `--recorrido`, solo fallaba con el equipo cargado | Apuntarla (`otraVez`) y hacerla al acabar |
+| Medir con el reloj en `--recorrido` | Falla con el equipo cargado sin que haya fallo | Que la prueba diga cuándo contesta lo lento (`SemaphoreSlim`) |
 | Un fallo nuevo en `Motor` con `Motivo.Otro` | La ventana dice «No sabemos por qué» | Un `Motivo` propio y su frase en `Vistas.Causa` |
 
 Añadido a lo aprobado: el botón «Mejor no», para arrepentirse de desinstalar mientras se espera a que se cierre el juego, y las pantallas que faltaban en el
@@ -152,12 +154,19 @@ SIN COMPROBAR: del instalador, «Jugar», el portapapeles y el selector de carpe
 aviso de SmartScreen. Del mod, dos equipos distintos (y por tanto la difusión y el cortafuegos de verdad); el botón
 «Copiar direcciones» (escribiría en el portapapeles de Steven); Hamachi y otras VPN; Linux y macOS (el mod es solo Windows).
 
-## Antes de publicar
+## Publicar una versión
 
-- Instalador `.exe` con logo (regla de Steven: instalarlo es más que copiar una carpeta). Que **no** acepte por el usuario el
-  aviso de código del juego.
-- Diseño con `/design`: los dos lienzos, aprobados por Steven el 2026-12-22. Un cambio visual grande vuelve a pasar por él.
-- Prueba entre dos equipos.
+El camino que pidió Steven (22-dic-2026): le pasa a su amigo el enlace del repositorio, descarga el `.exe` y lo abre. Por eso el nombre no lleva espacios (GitHub
+los cambia por puntos) y `README.md` enlaza a `releases/latest/download/<archivo>`: **no cambiar los nombres de los dos archivos** ni marcarla como preliminar (`latest` la ignora).
+
+1. Subir `Version` en `fuente\Directory.Build.props` y en `instalador\Directory.Build.props`; compilar el mod y luego el instalador; pruebas del motor, `--recorrido` y, si cambió
+   el mod, los casos del laboratorio.
+2. `git push` con `revisar_secretos.py` delante. `obra\` no se revisa sola: buscar en los dos archivos el nombre de usuario y las rutas de este PC.
+3. `gh release create v<versión> obra/Barotrauma-LAN-Instalar.exe obra/Barotrauma-LAN-a-mano.zip --target main --title "Barotrauma LAN <versión>" --notes-file <notas>`: notas con
+   qué cambia, que el juego volverá a pedir permiso, lo que no se probó y el SHA-256 del `.exe`.
+4. Comprobarlo como lo hará su amigo: bajar los dos enlaces de `README.md` sin sesión, comparar la huella y pasar `--autoprueba` al archivo bajado.
+
+El instalador no acepta por el usuario el aviso de código del juego, y así se queda. Un cambio visual grande vuelve a pasar por `/design`.
 
 ## Qué falta (2026-12-22, tarde)
 

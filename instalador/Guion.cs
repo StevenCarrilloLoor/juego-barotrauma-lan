@@ -21,6 +21,8 @@ internal sealed class Guion
     private Task? comprobacion;
     private int escritas;
     private bool mirando;
+    /// <summary>Se volvio a la ventana mientras se miraba: hay que mirar otra vez, a fondo.</summary>
+    private bool otraVez;
 
     public Momento M { get; set; } = new() { Fase = Fase.Buscando };
     /// <summary>Hay algo en marcha y los botones no cuentan.</summary>
@@ -210,7 +212,12 @@ internal sealed class Guion
     /// <summary>Cada poco: el juego se pudo abrir, cerrar o acabar de crear sus ajustes. «A fondo», al volver a la ventana: mira tambien los archivos.</summary>
     public async void Latido(bool aFondo = false)
     {
-        if (Ocupado || mirando || M.Fase is not (Fase.Mirado or Fase.Preguntando or Fase.Abriendo) || M.S.Estado is Estado.SinCarpeta or Estado.NoEsElJuego) { return; }
+        if (mirando)
+        {
+            otraVez |= aFondo;
+            return;
+        }
+        if (Ocupado || M.Fase is not (Fase.Mirado or Fase.Preguntando or Fase.Abriendo) || M.S.Estado is Estado.SinCarpeta or Estado.NoEsElJuego) { return; }
         mirando = true;
         bool hay = false;
         try { hay = await Novedad(aFondo); }
@@ -218,6 +225,11 @@ internal sealed class Guion
         catch (Exception) { }
         finally { mirando = false; }
         if (hay) { Avisar(); }
+        if (otraVez)
+        {
+            otraVez = false;
+            Latido(aFondo: true);
+        }
     }
 
     private async Task<bool> Novedad(bool aFondo)
