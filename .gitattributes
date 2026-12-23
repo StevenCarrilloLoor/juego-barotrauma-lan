@@ -3,5 +3,9 @@
 *.bat -text
 *.ps1 -text
 *.txt -text
-# Van dentro del mod: con otros saltos de linea, el zip y el .exe salen con otra huella.
+# Siempre LF: con otros saltos de linea, el zip y el .exe que compile otra persona salen con otra huella.
 *.xml text eol=lf
+*.cs text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.manifest text eol=lf
