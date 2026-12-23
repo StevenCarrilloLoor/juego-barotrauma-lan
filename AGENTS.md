@@ -124,6 +124,12 @@ encargo (carpeta que tarda, faltó el idioma, otra ventana, enlace, la ventana f
 
 Sin resolver: la búsqueda del juego al abrir no tiene tope de tiempo; archivos del mod en solo lectura (dice que no hay permiso y no cambia nada) y el mismo mod copiado a mano con otro nombre de carpeta (no se detecta).
 
+Conocido, para la próxima versión: con un salto de línea dentro de una etiqueta de cierre (`</b` + salto + `>`) justo en el borde de 4096 letras, el lector de .NET da mal la
+línea y la columna, y `Ajustes.Situar` no encuentra la etiqueta. **Se niega y no escribe nada.** MEDIDO el 2026-12-23 sobre el `Motor.cs` publicado, en memoria: con la forma que escribe
+el juego (el `config_player.xml` de Steven desplazado letra a letra, 13.200 casos), ninguno; con ese salto puesto a propósito, 6 de 18.000; al azar, 7 de 24.000; daño, ninguno. A veces
+sale como `XmlException` o `ArgumentOutOfRangeException` sin traducir (desde `Revisado`), y la ventana dice «No sabemos por qué» en vez de culpar a los ajustes. Arreglo: situar
+sobre una copia con cada salto cambiado por un espacio (mismo largo, una sola línea) y traducir ahí la excepción. Quien lo cuente antes: que abra y cierre el juego, que reescribe el archivo.
+
 ## Comprobado y sin comprobar
 
 MEDIDO el 2026-12-22 (juego 1.15.41, sin Steam, c1 y c2 en un PC, clics simulados dentro del juego): crear en 6–8 s;
