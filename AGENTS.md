@@ -2,7 +2,7 @@
 
 **Qué es:** el mod propio de Steven que añade «Partida LAN / VPN» al menú de Barotrauma. **Cuándo leerlo:** antes de tocar
 `fuente\`, `paquete\`, `instalador\` o de compilar. **Estado (2026-12-22):** funciona en el juego real 1.15.41 con dos copias a la vez en
-un PC (29 de 29 casos y 18 de 18 vistas, con el panel nuevo); con instalador propio, puesto en el juego de Steven y **publicado (1.0.0)** en Releases; sin probar entre dos equipos. Lo siguiente: «Qué falta», al final.
+un PC (29 de 29 casos y 18 de 18 vistas, con el panel nuevo); con instalador propio, puesto en el juego de Steven y **publicado (1.0.0)** en Releases; entre dos equipos por VPN, entrar en la sala funciona y falta jugar una ronda. Lo siguiente: «Qué falta», al final.
 
 Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma Laboratorio` (leer su `AGENTS.md` primero).
 
@@ -150,7 +150,7 @@ instalación, siempre recuperable; `--buscar` y `--estado` contra el juego real 
 el botón ni avisos; con el juego abierto, ni instala ni desinstala.
 
 SIN COMPROBAR: del instalador, «Jugar», el portapapeles y el selector de carpetas reales, dos monitores con escalas distintas, lector de pantalla, Windows 10 y el
-aviso de SmartScreen. Del mod, dos equipos distintos (y por tanto la difusión y el cortafuegos de verdad); el botón
+aviso de SmartScreen. Del mod, una ronda y una campaña entre dos equipos, y si allí la partida sale sola en la lista (difusión); el botón
 «Copiar direcciones» (escribiría en el portapapeles de Steven); Hamachi y otras VPN; Linux y macOS (el mod es solo Windows).
 
 ## Publicar una versión
@@ -185,8 +185,10 @@ En este orden:
 2. **Instalador: HECHO** (22-dic-2026) según la dirección A, «La esclusa»: motor (106 pruebas) y ventana (116 pasos), revisados por quien no los escribió.
    Capturas de la última compilación en `obra\ventana\`; el dibujo, en `obra\lienzo-instalador\`.
 3. **Instalado en el juego de Steven: HECHO** (22-dic-2026, 19:16) con ese instalador: cambió solo `config_player.xml` (cinco líneas), más los ocho archivos del
-   mod y la copia previa. A las 20:53, los archivos de la 1.0.0 publicada (solo cambiaron cuatro de texto). Falta que él lo abra y acepte el aviso de código.
-4. Prueba entre dos equipos (con el amigo o un segundo PC): difusión, cortafuegos y VPN de verdad, y «Copiar direcciones».
+   mod y la copia previa. A las 20:53, los archivos de la 1.0.0 publicada (solo cambiaron cuatro de texto). A las 21:13 lo abrió y aceptó el aviso de código.
+4. Prueba entre dos equipos: **entrar, HECHO** (22-dic-2026, 21:14, juego real de Steven con Steam): aceptó el aviso de código, creó la partida, Windows quedó con permiso para
+   `DedicatedServer` en redes privadas y públicas, y otro PC entró en la sala por ZeroTier (visto en `ServerLogs`; estuvo 35 s y no se empezó ronda). Falta: ronda, campaña, si le
+   salió sola en la lista o pegó la dirección, y «Copiar direcciones».
 5. **Publicado: HECHO** (22-dic-2026): [v1.0.0](https://github.com/StevenCarrilloLoor/juego-barotrauma-lan/releases/tag/v1.0.0), bajado sin sesión y comprobado. Un lector sin contexto
    recorrió la página antes y se corrigió lo que lo paraba. Falta la licencia (decide Steven). Los guiones `.bat` de la 0.1 se borraron el 22-dic-2026 con su sí:
    confundían a quien llegaba. Están en el historial, hasta el commit `2730272`.

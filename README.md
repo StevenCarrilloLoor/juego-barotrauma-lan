@@ -128,7 +128,8 @@ Para apagarlo sin quitarlo: en el juego, *Modificaciones*, doble clic en **Barot
 
 Con el juego real 1.15.41 y dos copias abiertas a la vez, manejadas por sus botones: crear, encontrar, entrar por la lista y
 por dirección, contraseña, nombre repetido, sala llena, puertos ocupados, ronda, campaña guardada y retomada, cancelar o cerrar
-el juego a medio crear, un equipo que inunda la red de respuestas falsas y desactivar el mod con el juego abierto. **Todavía no se probó entre dos equipos distintos.**
+el juego a medio crear, un equipo que inunda la red de respuestas falsas y desactivar el mod con el juego abierto. Entre dos PC distintos, por una VPN, el
+segundo jugador entró en la sala. **Todavía no se probó una ronda entera ni una campaña entre dos PC.**
 
 ## Para desarrollar
 
