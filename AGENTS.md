@@ -2,7 +2,7 @@
 
 **Qué es:** el mod propio de Steven que añade «Partida LAN / VPN» al menú de Barotrauma. **Cuándo leerlo:** antes de tocar
 `fuente\`, `paquete\`, `instalador\` o de compilar. **Estado (2026-12-22):** funciona en el juego real 1.15.41 con dos copias a la vez en
-un PC (29 de 29 casos y 18 de 18 vistas, con el panel nuevo); sin probar entre dos equipos; sin publicar. Lo siguiente: «Qué falta», al final.
+un PC (29 de 29 casos y 18 de 18 vistas, con el panel nuevo); con instalador propio y puesto en el juego de Steven; sin probar entre dos equipos; sin publicar. Lo siguiente: «Qué falta», al final.
 
 Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma Laboratorio` (leer su `AGENTS.md` primero).
 
@@ -23,6 +23,7 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Pruebas sin juego (`fuente\Comun`) | `dotnet test fuente\pruebas` | `Failed: 0` |
 | Ponerlo en el laboratorio y abrir dos juegos | en el laboratorio: `"$PY" ensayos/lan_preparar.py` | `['c1', 'c2']` |
 | Ver el panel en nueve tamaños y dos idiomas | en el laboratorio: `"$PY" ensayos/lan_vistas.py` (y `estados` para los avisos) | 18 líneas `BIEN` (`estados`: 19); capturas en `D:\BarotraumaLaboratorio\capturas-lan\vistas\` |
+| El instalador contra el juego real, con una sola copia (2 min) | en el laboratorio: `"$PY" ensayos/lan_instalador.py` | 10 `BIEN`, `TODO BIEN` y salida 0; deja c1 cerrada y con el mod |
 | Casos con dos juegos reales | en el laboratorio: `"$PY" ensayos/lan_casos.py <casos>` (lista en su cabecera) | `BIEN <caso>` y salida 0 |
 
 ## Mapa
@@ -143,7 +144,9 @@ Riesgo aceptado: en la misma red, alguien puede anunciar una partida haciéndose
 quién sin Steam; está dicho en `README.md`, «Seguridad».
 
 Instalador, MEDIDO el 2026-12-22: 106 pruebas; 42 cambios a propósito en el código, cazados los 42; 30.000 ajustes al azar sin daño; 75 cortes a media
-instalación, siempre recuperable; `--buscar` y `--estado` contra el juego real de Steven lo encuentran y no cambian nada.
+instalación, siempre recuperable; `--buscar` y `--estado` contra el juego real de Steven lo encuentran y no cambian nada. En una copia
+(`lan_instalador.py`): el juego carga el mod con los ajustes que deja el instalador, crea partida, lo conserva al reescribir sus ajustes y, desinstalado, abre sin
+el botón ni avisos; con el juego abierto, ni instala ni desinstala.
 
 SIN COMPROBAR: del instalador, «Jugar», el portapapeles y el selector de carpetas reales, dos monitores con escalas distintas, lector de pantalla, Windows 10 y el
 aviso de SmartScreen. Del mod, dos equipos distintos (y por tanto la difusión y el cortafuegos de verdad); el botón
@@ -167,7 +170,8 @@ En este orden:
    vistas bien sobre la última compilación.
 2. **Instalador: HECHO** (22-dic-2026) según la dirección A, «La esclusa»: motor (106 pruebas) y ventana (116 pasos), revisados por quien no los escribió.
    Capturas de la última compilación en `obra\ventana\`; el dibujo, en `obra\lienzo-instalador\`.
-3. **Instalarlo en el juego de Steven** (dijo que sí el 22-dic-2026), con ese instalador y copia previa de `config_player.xml`. El aviso de código lo acepta Steven.
+3. **Instalado en el juego de Steven: HECHO** (22-dic-2026, 19:16) con ese instalador: cambió solo `config_player.xml` (cinco líneas), más los ocho archivos del
+   mod y la copia previa. Falta que él lo abra y acepte el aviso de código. Cada compilación nueva: con el juego cerrado, `--instalar <juego>` y decírselo.
 4. Prueba entre dos equipos (con el amigo o un segundo PC): difusión, cortafuegos y VPN de verdad, y «Copiar direcciones».
 5. Licencia (decide Steven) y publicar la versión con el `.exe`. El código ya está subido (22-dic-2026); cada `git push`, con `revisar_secretos.py`.
 6. Mudar el proyecto a `Juegos\Barotrauma\Mods\` con la sesión de GitHub y carpetas.
