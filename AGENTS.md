@@ -96,6 +96,7 @@ Para la gente está `README.md`. El juego real se maneja desde `..\Barotrauma La
 | Dar un alto a botones y casillas del juego | Su estilo lo fija según la pantalla y se ignora | `Piezas.AltoLibre` |
 | Poner color dentro de un texto que lleva un nombre ajeno | El nombre puede traer marcas de color del juego | `OverrideRichTextData` por posición (`Panel.PintarDestino`) |
 | Publicar una compilación nueva | El juego vuelve a enseñar el aviso de código a cada usuario (compara la huella) | Decirlo en las notas. **Nunca** escribir en `Data\approvedassemblies.xml` por él |
+| Pulsar «Cancelar» en el aviso de código (MEDIDO en c1 el 2026-12-24) | El juego sigue esa sesión sin **ningún** mod, tampoco los ajenos. Cerrarlo sin guardar nada no cambia la lista y vuelve a preguntar; aplicar cualquier ajuste guarda `<regularpackages />` y se pierde entera | Es del juego, no del mod. Está en `README.md`; en la próxima versión, decirlo también en `paquete\LEEME.txt` y en el paso 1 de «Listo para jugar» |
 
 ## El instalador (`instalador\`)
 

@@ -22,7 +22,7 @@ Lo hace **cada jugador** en su PC. Todos necesitan este mod, la misma versión d
 3. Pulsa **Instalar**. Encuentra el juego solo; si no, te dice cómo buscar la carpeta.
 4. Cuando diga *Listo para jugar*, pulsa **Jugar**. La primera vez, el juego avisa de que el mod lleva código. Es un aviso para todos
    los mods de este tipo; el código de este está aquí, a la vista. Si te fías, pulsa **Entiendo los riesgos y quiero activar las
-   modificaciones**.
+   modificaciones**. Si pulsas *Cancelar*, el juego se abre esa vez sin **ninguno** de tus mods.
 
 **Cómo saber que funciona:** en el menú principal, debajo de *Explorador de servidores*, aparece **Partida LAN / VPN**.
 
@@ -92,6 +92,7 @@ funcione.
 |---|---|
 | Windows bloquea el instalador y no deja abrirlo de ninguna forma | Es el *Control inteligente de aplicaciones* de Windows 11, que no admite excepciones para programas sin firmar. Puedes copiar el mod a mano (arriba, «Instalarlo a mano»); no hemos comprobado si también bloquea el mod |
 | No sale *Partida LAN / VPN* en el menú | *Modificaciones*: comprueba que **Barotrauma LAN** está a la izquierda, pulsa *Aplicar* y acepta el aviso. Si no está en ninguna lista, abre el instalador: dirá qué falta. Si lo copiaste a mano, `filelist.xml` tiene que quedar en `LocalMods\Barotrauma LAN\`, sin otra carpeta en medio. Si tu juego es anterior a la 1.15.41, actualízalo |
+| Pulsaste *Cancelar* en el aviso y ya no están tus otros mods | Lo hace el juego, no este mod: si después cambias un ajuste, guarda la lista vacía. No se borró nada: en *Modificaciones*, pásalos otra vez a la izquierda y pulsa *Aplicar*. Si no cambiaste nada, basta con cerrar el juego y volver a abrirlo |
 | La partida no aparece a los demás | Que peguen la dirección en la casilla de abajo. En Tailscale y algunas VPN es lo normal |
 | «No contesta nadie» | La dirección está incompleta o es de otro día, la partida está cerrada, no están en la misma red o VPN (en ZeroTier, puede faltar que te autoricen), o Windows la bloquea (fila siguiente) |
 | Windows bloquea la partida | En el PC de quien la creó: menú Inicio → escribe *Permitir una aplicación* → ábrelo → *Cambiar la configuración* → busca `DedicatedServer` y marca *Privada* y *Pública* |
